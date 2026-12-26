@@ -1,0 +1,31 @@
+---
+import { petal } from '../lib/embroidery';
+
+/** One satin-stitched flower with a pearl at its centre. Draw it inside an <svg>. */
+interface Props { x: number; y: number; size: number; petals?: number; turn?: number; class?: string }
+const { x, y, size, petals = 6, turn = 0, class: className } = Astro.props;
+const at = [x, y] as const;
+const ring = (offset: number, length: number, width: number, stitches: number) =>
+  Array.from({ length: petals }, (_, i) => petal({ origin: at, angle: turn + offset + (360 / petals) * i, length, width, stitches })).join('');
+const outer = ring(0, size, size * 0.72, 12);
+const inner = ring(180 / petals, size * 0.6, size * 0.34, 7);
+const beads = Array.from({ length: petals }, (_, i) => {
+  const angle = ((turn + (360 / petals) * (i + 0.5)) * Math.PI) / 180;
+  return [x + Math.cos(angle) * size * 0.86, y + Math.sin(angle) * size * 0.86] as const;
+});
+---
+<g class:list={['flower', className]} style={`transform-origin:${x}px ${y}px`}>
+  <path d={outer} class="outer" stroke-width={size * 0.062} />
+  <path d={inner} class="inner" stroke-width={size * 0.055} />
+  {beads.map(([cx, cy]) => <circle class="bead" cx={cx.toFixed(1)} cy={cy.toFixed(1)} r={size * 0.05} />)}
+  <circle class="pearl" cx={x} cy={y} r={size * 0.17} />
+  <circle class="shine" cx={x - size * 0.05} cy={y - size * 0.06} r={size * 0.05} />
+</g>
+<style>
+  .outer, .inner { fill: none; stroke-linecap: round; }
+  .outer { stroke: var(--petal, var(--thread)); }
+  .inner { stroke: var(--petal-inner, var(--thread-light)); }
+  .bead { fill: var(--petal-inner, var(--thread-light)); }
+  .pearl { fill: var(--pearl, #f7eee8); }
+  .shine { fill: #fff; }
+</style>

@@ -1,0 +1,69 @@
+---
+import { Picture } from 'astro:assets';
+import { projects, shot, type ProjectSlug } from '../data/projects';
+import { url } from '../lib/url';
+// Interfaces designed around a narrow flow are shown on a phone.
+const phone: ProjectSlug[] = ['carepath', 'finwell'];
+---
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="work-title">Five projects, each about making something complicated usable</h2>
+      <p>Every one has a working demo you can click through in the browser.</p>
+    </div>
+    <ul class="grid">
+      {projects.map((project) => {
+        const isPhone = phone.includes(project.slug);
+        return (
+          <li class:list={['card', project.slug, { phone: isPhone }]} style={`--g:${project.colors.ground};--i:${project.colors.ink};--s:${project.colors.soft}`}>
+            <div class="text">
+              <p class="category">{project.category}</p>
+              <h3><a href={url(`/projects/${project.slug}/`)}>{project.name}</a></h3>
+              <p class="summary">{project.summary}</p>
+              <a class="text-link demo" href={url(`/demos/${project.slug}/`)}>Open the {project.name} demo</a>
+            </div>
+            <div class="screen" style={`view-transition-name:shot-${project.slug}`}>
+              <Picture src={shot(project.slug, isPhone ? 'mobile' : 'main')} formats={['webp']} widths={isPhone ? [300, 600] : [480, 800, 1200, 1600]} sizes={isPhone ? '280px' : '(max-width: 860px) 90vw, 60vw'} alt={project.alt.main} quality={70} />
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+<style>
+  .head { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .head h2 { max-width: 20ch; }
+  .head p { color: var(--ink-soft); font-size: var(--step-1); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
+  .card { --focus: var(--i); position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2.25rem; overflow: hidden; border-radius: 4px; background: var(--g); color: var(--i); }
+  .text { padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 2.75rem) 0; }
+  .category { color: var(--s); font-size: var(--step--1); }
+  h3 { margin-top: 0.35rem; font-size: var(--step-3); }
+  h3 a { text-decoration: none; }
+  h3 a::after { position: absolute; inset: 0; content: ''; }
+  h3 a:focus-visible { outline: none; }
+  .card:has(h3 a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .summary { max-width: 34rem; margin-top: 0.9rem; }
+  .demo { position: relative; z-index: 1; margin-top: 0.75rem; }
+  .screen { margin-left: clamp(1.5rem, 3vw, 2.75rem); overflow: hidden; border-radius: 6px 0 0 0; box-shadow: 0 0 50px rgb(20 8 14 / 0.22); }
+  .screen :global(img) { width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; object-position: 0 0; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .card:hover .screen :global(img) { transform: scale(1.025); }
+  .phone .screen { align-self: center; width: min(280px, 70%); margin: 0; border-radius: 22px 22px 0 0; }
+  .phone .screen :global(img) { aspect-ratio: 10 / 13; }
+
+  .pyrewall { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 0; }
+  .pyrewall .text { padding-block: clamp(2rem, 4vw, 3.5rem); align-self: center; }
+  .pyrewall .screen { align-self: end; margin: clamp(2rem, 4vw, 3.5rem) 0 0; }
+  .studysync, .resolve { grid-column: span 7; }
+  .carepath, .finwell { grid-column: span 5; }
+
+  @media (max-width: 860px) {
+    .head { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .grid .card { grid-column: auto; }
+    .pyrewall { display: flex; gap: 2rem; }
+    .pyrewall .text { align-self: auto; padding-bottom: 0; }
+    .pyrewall .screen { align-self: auto; margin: 0 0 0 1.5rem; }
+  }
+</style>

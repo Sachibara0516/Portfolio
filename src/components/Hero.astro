@@ -1,0 +1,82 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import Flower from './Flower.astro';
+import { curvePath, foliage, pointOn, type Curve } from '../lib/embroidery';
+import { profile } from '../data/profile';
+
+// Drawn in the portrait's own coordinates: the photo fills 0–400 × 0–500.
+const stems: Curve[] = [
+  [[-330, 560], [-230, 470], [-150, 600], [-30, 505]],
+  [[-30, 505], [70, 430], [190, 540], [300, 480]],
+  [[300, 480], [400, 425], [445, 330], [402, 205]],
+];
+const sprigs: Curve[] = [
+  [[-150, 545], [-140, 480], [-110, 440], [-62, 418]],
+  [[402, 205], [388, 150], [404, 105], [436, 74]],
+];
+const flowers = [
+  { x: -246, y: 520, size: 34, petals: 5, turn: 20, class: 'rose' },
+  { x: -30, y: 505, size: 54, petals: 6, turn: 8 },
+  { x: 132, y: 484, size: 34, petals: 5, turn: -18, class: 'rose' },
+  { x: 300, y: 480, size: 64, petals: 7, turn: 4 },
+  { x: 411, y: 300, size: 38, petals: 6, turn: 26, class: 'rose' },
+];
+const leaves = [foliage(stems[0], 7, 30), foliage(stems[1], 7, 32), foliage(stems[2], 7, 30), foliage(sprigs[0], 4, 20), foliage(sprigs[1], 5, 18)];
+const buds = [pointOn(sprigs[0], 1).point, pointOn(sprigs[1], 1).point, ...[0.2, 0.62].map((t) => pointOn(stems[1], t).point)];
+const thread = curvePath([...stems, ...sprigs]);
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap inner">
+    <div class="copy">
+      <h1 id="hero-title">{profile.headline}</h1>
+      <p class="intro">{profile.intro}</p>
+      <div class="actions">
+        <a class="button button-thread" href="#work">See the projects</a>
+        <a class="button button-line" href="#contact">Contact Meco</a>
+      </div>
+    </div>
+    <figure>
+      <Picture src={portrait} formats={['webp']} widths={[360, 520, 720, 1040]} sizes="(max-width: 860px) 78vw, 34vw" alt="Meco Buendia, smiling, in a champagne lace top and pearl necklace" loading="eager" fetchpriority="high" quality={72} />
+      <svg class="art" viewBox="-340 0 800 580" aria-hidden="true">
+        <mask id="draw" maskUnits="userSpaceOnUse" x="-340" y="0" width="800" height="600"><path class="reveal" d={thread} pathLength="1" /></mask>
+        <path class="stem" d={thread} mask="url(#draw)" />
+        {leaves.map((d, i) => <path class="leaves" d={d} style={`--i:${i}`} />)}
+        {buds.map(([cx, cy], i) => <circle class="bud" cx={cx} cy={cy} r="5.5" style={`--i:${i}`} />)}
+        {flowers.map((flower, i) => <g class="bloom" style={`--i:${i};transform-origin:${flower.x}px ${flower.y}px`}><Flower {...flower} /></g>)}
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero { --focus: var(--thread); overflow: hidden; background: var(--wine); color: var(--on-wine); }
+  .inner { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; min-height: min(calc(100svh - 4.5rem), 860px); padding-block: clamp(3rem, 6vw, 5rem) clamp(5rem, 8vw, 7rem); }
+  .copy { position: relative; z-index: 2; padding-bottom: clamp(0rem, 5vw, 4rem); }
+  h1 { font-size: clamp(2.55rem, 5.2vw, 4.65rem); line-height: 1.08; text-wrap: wrap; }
+  .intro { max-width: 34rem; margin-top: 1.75rem; color: var(--on-wine-soft); font-size: var(--step-1); line-height: 1.55; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.25rem; }
+  figure { position: relative; max-width: 30rem; width: 100%; justify-self: end; }
+  figure :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 14%; border-radius: 2px; }
+  /* The viewBox maps to the photo: 800/400 wide, 580/500 tall, starting 340/400 to the left. */
+  .art { position: absolute; top: 0; left: -85%; width: 200%; max-width: none; height: auto; overflow: visible; pointer-events: none; }
+  .stem { fill: none; stroke: var(--thread); stroke-width: 2.6; stroke-dasharray: 7 4; stroke-linecap: round; }
+  .reveal { fill: none; stroke: #fff; stroke-width: 12; stroke-dasharray: 1; }
+  .leaves { fill: none; stroke: #b69a74; stroke-width: 1.9; stroke-linecap: round; }
+  .art :global(.rose) { --petal: #c38592; --petal-inner: #efd3d0; }
+  .bud { fill: #f7eee8; }
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: draw 2.2s 0.2s cubic-bezier(0.5, 0, 0.3, 1) backwards; }
+    .leaves { animation: appear 0.7s calc(0.5s + var(--i) * 0.35s) backwards; }
+    .bud { animation: appear 0.4s calc(1.4s + var(--i) * 0.15s) backwards; }
+    .bloom { animation: bloom 0.8s calc(0.5s + var(--i) * 0.3s) cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
+  }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @keyframes appear { from { opacity: 0; } }
+  @keyframes bloom { from { opacity: 0; transform: scale(0.3) rotate(-40deg); } }
+  @media (max-width: 860px) {
+    .inner { grid-template-columns: 1fr; min-height: 0; padding-top: 2.5rem; }
+    .copy { padding: 0; }
+    figure { justify-self: end; width: 78%; max-width: 25rem; margin-top: 1rem; }
+  }
+</style>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Interactive PyreWall prototype by Meco E. Buendia. All data shown is sample data." />
+  <meta name="theme-color" content="#0b120f" />
+  <title>PyreWall demo | Meco E. Buendia</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../demo.css" />
+  <link rel="stylesheet" href="app.css" />
+  <script src="../demo.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#prototype">Skip to prototype</a>
+  <header class="demo-bar">
+    <a href="../../projects/pyrewall/">Back to case study</a>
+    <h1>PyreWall prototype</h1>
+    <p>Sample data only</p>
+  </header>
+  <main id="prototype" tabindex="-1">
+<section class="prototype-stage" aria-label="Interactive PyreWall firewall dashboard">
+        <div class="pyre-app">
+          <aside class="pyre-side">
+            <div class="pyre-logo"><i aria-hidden="true"></i><b>PYRE<span>WALL</span></b></div>
+            <small>Command</small>
+            <nav class="pyre-nav" aria-label="Product sections">
+              <button class="active" type="button" data-pyre-view="Overview"><b>◫</b><span>Overview</span></button>
+              <button type="button" data-pyre-view="Live traffic"><b>⌁</b><span>Live traffic</span></button>
+              <button type="button" data-pyre-view="Security events"><b>≣</b><span>Security events</span></button>
+            </nav>
+            <div class="system-card"><div><i></i> Protection active</div><p>Ruleset synced 32 seconds ago. All monitored adapters are healthy.</p></div>
+          </aside>
+          <div class="pyre-main">
+            <header class="pyre-top"><div><p>Command center · <span id="viewLabel">Overview</span></p><h2 id="viewTitle">Network overview</h2></div><div class="top-actions"><button class="primary-action" type="button" id="scanButton">Run quick scan</button></div></header>
+            <div class="pyre-status" data-views="Overview,Live traffic"><strong>All systems operational</strong><span>Adapter: Ethernet 2</span><span>Rules active: 48</span><span>Last sync: 09:42:18</span></div>
+            <section class="metrics" data-views="Overview,Live traffic" aria-label="Network metrics">
+              <article class="metric"><small>Packets analyzed</small><strong id="packetMetric">2.84M</strong><span>↑ 12.4% today</span><svg viewBox="0 0 60 32" aria-hidden="true"><path d="M2 27 C10 25 13 17 21 20 S33 25 38 13 S48 17 58 4"/></svg></article>
+              <article class="metric"><small>Threats blocked</small><strong id="threatMetric">1,284</strong><span>34 in last hour</span><svg viewBox="0 0 60 32" aria-hidden="true"><path d="M2 25 C8 9 14 20 20 14 S30 28 36 10 S48 19 58 5"/></svg></article>
+              <article class="metric"><small>Active connections</small><strong id="connectionMetric">326</strong><span>18 trusted apps</span><svg viewBox="0 0 60 32" aria-hidden="true"><path d="M2 24 C12 27 15 10 23 15 S35 26 42 12 S51 7 58 9"/></svg></article>
+              <article class="metric"><small>Network latency</small><strong id="latencyMetric">18ms</strong><span>Healthy range</span><svg viewBox="0 0 60 32" aria-hidden="true"><path d="M2 18 C12 17 14 19 23 17 S35 18 42 14 S51 15 58 11"/></svg></article>
+            </section>
+            <section class="dashboard-grid">
+              <article class="panel traffic-panel" data-views="Overview,Live traffic"><div class="panel-head"><h3>Traffic activity</h3><div class="range" role="group" aria-label="Chart range"><button class="active" type="button" data-range="1H">1H</button><button type="button" data-range="24H">24H</button><button type="button" data-range="7D">7D</button></div></div><div class="chart-wrap"><div class="chart-labels" aria-hidden="true"><span>1.8K</span><span>1.2K</span><span>600</span><span>0</span></div><svg class="traffic-chart" viewBox="0 0 700 220" preserveAspectRatio="none" role="img" aria-labelledby="trafficChartTitle"><title id="trafficChartTitle">Network traffic over the selected period</title><path class="area" id="trafficArea" d="M0 189 C40 182 53 138 93 151 S148 180 180 111 S250 145 286 92 S343 122 386 64 S448 100 493 42 S562 76 604 31 S664 57 700 18 L700 220 L0 220Z"/><path class="line" id="trafficLine" d="M0 189 C40 182 53 138 93 151 S148 180 180 111 S250 145 286 92 S343 122 386 64 S448 100 493 42 S562 76 604 31 S664 57 700 18"/><circle class="point" cx="604" cy="31" r="5"/></svg></div></article>
+              <article class="panel threat-panel" data-views="Overview"><div class="panel-head"><h3>Protection score</h3><span class="severity low">Healthy</span></div><div class="risk-score"><div><strong>82</strong><small>out of 100</small></div></div><div class="risk-breakdown"><p><span>Rule coverage</span><b>96%</b></p><p><span>App control</span><b>88%</b></p><p><span>Web filtering</span><b>74%</b></p></div></article>
+              <article class="panel events-panel" data-views="Overview,Security events"><div class="events-tools"><h3>Live security events</h3><input class="event-search" id="eventSearch" type="search" placeholder="Filter IP, event, or port" aria-label="Filter security events" /><button class="icon-action" type="button" id="clearFilter" aria-label="Clear event filter">×</button></div><table class="events-table"><thead><tr><th>Severity</th><th>Event</th><th>Source</th><th>Port</th><th>Rule</th></tr></thead><tbody id="eventRows"><tr><td><span class="severity">High</span></td><td><code>Port scan detected</code></td><td>185.220.101.42</td><td>Multiple</td><td><button class="rule-switch on" type="button" aria-label="Port scan rule" aria-pressed="true"></button></td></tr><tr><td><span class="severity medium">Medium</span></td><td><code>Untrusted DNS request</code></td><td>10.0.0.24</td><td>53 / UDP</td><td><button class="rule-switch on" type="button" aria-label="Untrusted DNS rule" aria-pressed="true"></button></td></tr><tr><td><span class="severity low">Low</span></td><td><code>Application signature changed</code></td><td>DesignApp.exe</td><td>443 / TCP</td><td><button class="rule-switch" type="button" aria-label="Application signature rule" aria-pressed="false"></button></td></tr></tbody></table><p class="events-empty" id="eventsEmpty" hidden>No events match that filter.</p></article>
+            </section>
+          </div>
+        </div>
+      </section>
+  </main>
+  
+  <div class="app-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

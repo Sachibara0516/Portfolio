@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Work from '../components/Work.astro';
+import About from '../components/About.astro';
+import Skills from '../components/Skills.astro';
+import Experience from '../components/Experience.astro';
+import Credentials from '../components/Credentials.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: Astro.site?.href,
+  jobTitle: [...profile.titles],
+  description: profile.description,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Pamantasan ng Lungsod ng San Pablo' },
+  sameAs: [profile.github],
+};
+---
+<Base title="Meco E. Buendia | IT support and UI/UX design" description={profile.description} path="/" jsonLd={jsonLd}>
+  <Hero />
+  <Work />
+  <About />
+  <Skills />
+  <Experience />
+  <Credentials />
+  <Contact />
+</Base>

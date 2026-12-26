@@ -1,0 +1,34 @@
+/* Shared shell for the interactive prototypes. Each demo brings its own app.css. */
+:root {
+  --sans: "Instrument Sans", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+/* The prototypes size everything in rem; a larger root keeps dense UI text readable. */
+html { font-size: 20px; }
+html.demo-large-text { font-size: 24px; }
+body { margin: 0; min-width: 320px; font: 400 .8rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+button, a, input, select, textarea { font: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #d08; outline-color: var(--focus, #6f86ff); outline-offset: 3px; }
+
+.skip-link { position: fixed; z-index: 1000; top: .5rem; left: .5rem; padding: .5rem .8rem; transform: translateY(-200%); color: #fff; background: #4a1529; border-radius: .3rem; }
+.skip-link:focus { transform: none; }
+
+.demo-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; padding: .5rem 1rem; color: #f6eeeb; background: #3b1021; font-size: .7rem; }
+.demo-bar h1, .demo-bar p { margin: 0; font-size: inherit; font-weight: 600; }
+.demo-bar p { color: #e3cfa9; }
+.demo-bar a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: .25em; }
+
+.prototype-stage { position: relative; min-height: calc(100svh - 64px); }
+.app-toast { position: fixed; z-index: 300; right: 1rem; bottom: 1rem; max-width: min(330px, calc(100% - 2rem)); padding: .6rem .8rem; color: #141512; background: var(--case-accent); border-radius: .4rem; box-shadow: 0 10px 30px rgba(0,0,0,.3); font-size: .7rem; font-weight: 700; opacity: 0; visibility: hidden; transform: translateY(12px); transition: .2s ease; }
+.app-toast.show { opacity: 1; visibility: visible; transform: none; }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+
+@media (max-width: 700px) {
+  .demo-bar h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; }
+}

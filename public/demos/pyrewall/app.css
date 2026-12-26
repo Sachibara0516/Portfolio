@@ -1,0 +1,79 @@
+:root { --case-accent:#caff63; --hero-em:#427a61; --stage-frame:#08100c; --browser-text:#9cab9f; }
+.prototype-stage { color:#e9f1e9; background:#0b120f; }
+.pyre-app { display:grid; grid-template-columns:230px 1fr; min-height:inherit; background:#0b120f; }
+.pyre-side { display:flex; flex-direction:column; min-width:0; padding:1.25rem; background:#101a15; border-right:1px solid #25352b; }
+.pyre-logo { display:flex; align-items:center; gap:.7rem; min-height:42px; margin-bottom:2.3rem; color:#f3f8f2; font-weight:900; font-size:.83rem; letter-spacing:.02em; }
+.pyre-logo i { position:relative; display:grid; width:34px; height:34px; place-items:center; background:#caff63; border-radius:.55rem; }
+.pyre-logo i::before { width:13px; height:16px; content:""; border:2px solid #122018; border-radius:8px 8px 5px 5px; clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%); }
+.pyre-logo span { color:#caff63; }
+.pyre-side small { margin:0 0 .7rem .65rem; color:#7a8b80; font-size:.65rem; font-weight:850; letter-spacing:.13em; text-transform:uppercase; }
+.pyre-nav { display:grid; gap:.32rem; }
+.pyre-nav button { display:flex; align-items:center; gap:.8rem; width:100%; min-height:44px; padding:.6rem .7rem; color:#89988e; background:transparent; border:1px solid transparent; border-radius:.55rem; cursor:pointer; text-align:left; font-size:.7rem; font-weight:750; }
+.pyre-nav button b { display:grid; width:24px; height:24px; place-items:center; color:#708078; border:1px solid #33463b; border-radius:.4rem; font-size:.67rem; }
+.pyre-nav button:hover { color:#ecf3ec; background:#17231d; }
+.pyre-nav button.active { color:#ecf3ec; background:#1b2821; border-color:#30453a; }
+.pyre-nav button.active b { color:#142017; background:#caff63; border-color:#caff63; }
+.system-card { margin-top:auto; padding:.9rem; background:#0c1510; border:1px solid #293a30; border-radius:.65rem; }
+.system-card div { display:flex; align-items:center; gap:.5rem; color:#cbd7cc; font-size:.68rem; font-weight:800; }
+.system-card div i { width:7px; height:7px; background:#7cdb91; border-radius:50%; box-shadow:0 0 0 4px rgba(124,219,145,.08); }
+.system-card p { margin:.65rem 0 0; color:#78887d; font-size:.65rem; line-height:1.5; }
+.pyre-main { min-width:0; padding:1.6rem clamp(1.2rem,2.6vw,2.8rem) 2.2rem; }
+.pyre-top { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.pyre-top p { margin:0 0 .2rem; color:#708078; font-size:.64rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+.pyre-top h2 { margin:0; font-size:clamp(1.5rem,2.7vw,2.65rem); line-height:1; letter-spacing:-.055em; }
+.top-actions { display:flex; align-items:center; gap:.55rem; }
+.icon-action,.primary-action { min-height:38px; color:#aebbb0; background:#152119; border:1px solid #31443a; border-radius:.48rem; cursor:pointer; font-size:.68rem; font-weight:800; }
+.icon-action { width:38px; }
+.primary-action { padding:.55rem .8rem; color:#142017; background:#caff63; border-color:#caff63; }
+.primary-action:hover { background:#e3ffab; }
+.pyre-status { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; margin:1.8rem 0 .8rem; padding:.7rem .85rem; color:#849288; background:#101a15; border:1px solid #25372d; border-radius:.58rem; font-size:.67rem; }
+.pyre-status strong { display:flex; align-items:center; gap:.5rem; margin-right:auto; color:#cce9d3; }
+.pyre-status strong::before { width:7px; height:7px; content:""; background:#7ddd91; border-radius:50%; box-shadow:0 0 0 5px rgba(125,221,145,.07); }
+.pyre-status span { padding-left:.75rem; border-left:1px solid #2e3f35; }
+.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:.7rem; }
+.metric { position:relative; min-height:126px; overflow:hidden; padding:1rem; background:#111c16; border:1px solid #293a30; border-radius:.65rem; }
+.metric small { color:#7d8c83; font-size:.65rem; font-weight:700; }
+.metric strong { display:block; margin:.55rem 0 .3rem; color:#f1f6f0; font-size:1.65rem; line-height:1; letter-spacing:-.06em; }
+.metric > span { color:#83c995; font-size:.64rem; }
+.metric svg { position:absolute; right:.8rem; bottom:.7rem; width:56px; height:32px; fill:none; stroke:#caff63; stroke-width:2; opacity:.75; }
+.metric:nth-child(2) svg { stroke:#ff846c; }.metric:nth-child(3) svg{stroke:#73a9ff}.metric:nth-child(4) svg{stroke:#d19aff}
+.dashboard-grid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(260px,.65fr); gap:.7rem; margin-top:.7rem; }
+.panel { background:#111c16; border:1px solid #293a30; border-radius:.65rem; }
+.traffic-panel { min-height:305px; padding:1rem; }
+.panel-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.panel-head h3 { margin:0; font-size:.74rem; }
+.range { display:flex; padding:.18rem; background:#0b130e; border:1px solid #26372d; border-radius:.38rem; }
+.range button { min-width:34px; padding:.3rem .38rem; color:#75867a; background:transparent; border:0; border-radius:.27rem; cursor:pointer; font-size:.63rem; font-weight:800; }
+.range button.active { color:#172218; background:#caff63; }
+.chart-wrap { position:relative; height:215px; margin-top:1.1rem; }
+.chart-labels { position:absolute; inset:0; display:grid; align-content:space-between; color:#536159; font-size:.61rem; }
+.chart-labels span { border-top:1px solid #24332a; }
+.traffic-chart { position:relative; z-index:1; width:100%; height:100%; overflow:visible; }
+.area { fill:rgba(202,255,99,.06); }.line{fill:none;stroke:#caff63;stroke-width:3;stroke-linecap:round}.point{fill:#0f1913;stroke:#caff63;stroke-width:3}
+.threat-panel { min-height:305px; padding:1rem; }
+.risk-score { position:relative;display:grid; width:122px; height:122px; margin:1.25rem auto 1rem; place-items:center; background:conic-gradient(#7ddd91 0 82%,#26372d 82%); border-radius:50%; }
+.risk-score::before { width:91px; height:91px; content:""; background:#111c16; border-radius:50%; }
+.risk-score div { position:absolute; text-align:center; }.risk-score strong{display:block;font-size:1.7rem;letter-spacing:-.06em}.risk-score small{color:#77867c;font-size:.62rem}
+.risk-breakdown { display:grid; gap:.6rem; }
+.risk-breakdown p { display:flex; justify-content:space-between; margin:0; color:#78867d; font-size:.65rem; }
+.risk-breakdown b { color:#dfe7df; }
+.events-panel { grid-column:1 / -1; overflow:hidden; }
+.events-tools { display:flex; align-items:center; gap:.7rem; padding:1rem; }
+.events-tools h3 { margin:0 auto 0 0; font-size:.74rem; }
+.event-search { width:min(230px,40%); min-height:34px; padding:.45rem .65rem; color:#dfe7df; background:#0c1510; border:1px solid #2a3b31; border-radius:.38rem; font-size:.65rem; }
+.event-search::placeholder { color:#647268; }
+.events-table { width:100%; border-collapse:collapse; font-size:.65rem; }
+.events-table th { padding:.55rem .8rem; color:#77887c; background:#0c1510; border-block:1px solid #26372d; text-align:left; font-size:.62rem; letter-spacing:.07em; text-transform:uppercase; }
+.events-table td { padding:.7rem .8rem; color:#aab7ac; border-bottom:1px solid #202f27; }
+.events-table tr:last-child td { border:0; }
+.events-table code { color:#dce6dd; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+.severity { display:inline-flex; align-items:center; gap:.35rem; color:#f2b6a9; }.severity::before{width:6px;height:6px;content:"";background:#ff846c;border-radius:50%}.severity.medium{color:#f0d494}.severity.medium::before{background:#e6b758}.severity.low{color:#a8d8b1}.severity.low::before{background:#70cb83}
+.rule-switch { position:relative; width:31px; height:17px; padding:0; background:#314138; border:0; border-radius:15px; cursor:pointer; vertical-align:middle; }
+.rule-switch::after { position:absolute; top:3px; left:3px; width:11px; height:11px; content:""; background:#8d9a91; border-radius:50%; transition:.2s; }
+.rule-switch.on { background:#caff63; }.rule-switch.on::after{left:17px;background:#142017}
+@media(max-width:950px){.pyre-app{grid-template-columns:74px 1fr}.pyre-side{padding:1rem .65rem;align-items:center}.pyre-logo span,.pyre-logo>span,.pyre-side small,.pyre-nav button span,.system-card{display:none}.pyre-logo{margin-bottom:1.4rem}.pyre-nav button{justify-content:center;padding:.5rem}.metrics{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.events-panel{grid-column:auto}.threat-panel{display:none}}
+@media(max-width:600px){.prototype-stage{min-height:760px}.pyre-app{grid-template-columns:1fr}.pyre-side{display:none}.pyre-main{padding:1rem}.pyre-top h2{font-size:1.3rem}.top-actions .icon-action{display:none}.pyre-status span{display:none}.metrics{gap:.45rem}.metric{min-height:105px;padding:.75rem}.metric strong{font-size:1.3rem}.dashboard-grid{gap:.45rem}.traffic-panel{min-height:255px}.chart-wrap{height:170px}.events-tools{flex-wrap:wrap}.event-search{order:2;width:100%}.events-table th:nth-child(3),.events-table td:nth-child(3),.events-table th:nth-child(4),.events-table td:nth-child(4){display:none}}
+.events-empty{margin:0;padding:1rem;color:#aab7ac;font-size:.68rem}
+@media(max-width:600px){.pyre-side{display:block;padding:.6rem 1rem;border:0;border-bottom:1px solid #25352b}.pyre-logo{display:none}.pyre-nav{grid-template-columns:repeat(3,1fr)}.pyre-nav button b{display:none}.pyre-nav button span{display:inline;font-size:.67rem}}
+
+@media (max-width:700px){.metric svg{display:none}}

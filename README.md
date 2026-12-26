@@ -1,62 +1,74 @@
-# Meco E. Buendia — UI/UX & Product Design Portfolio
+# Meco E. Buendia: portfolio
 
-A responsive, interaction-rich portfolio presenting Meco Buendia’s full professional profile and five standalone interactive product websites with detailed UX case studies. The site is built with semantic HTML, modern CSS, and accessible vanilla JavaScript.
+The portfolio of Meco E. Buendia, a BS Information Technology graduate working in IT network support and UI/UX design, with experience in financial advisory and English teaching.
 
-## Live portfolio
+- Production: https://sachibuendia.vercel.app/ (Vercel deploys `main`)
+- Mirror: GitHub Pages, built by `.github/workflows/pages.yml`
 
-- **Production (Vercel):** https://sachibuendia.vercel.app/
-- **GitHub Pages mirror:** https://sachibara0516.github.io/sachibuendia.github.io/
+## Run it
 
-## Five standalone live websites
+Requires Node.js 22.12 or later.
 
-1. **PyreWall — cybersecurity command center**  
-   https://sachibuendia.vercel.app/projects/pyrewall/  
-   Data visualization, complex workflows, interaction design, system status, and a reusable dashboard language.
+```bash
+npm ci
+npm run dev
+```
 
-2. **StudySync — student productivity workspace**  
-   https://sachibuendia.vercel.app/projects/studysync/  
-   Information architecture, responsive product UI, task flows, focus design, collaboration, and prototyping.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server on port 4321 |
+| `npm run build` | Static build in `dist/` |
+| `npm run preview` | Serves the build |
+| `npm run check` | Type check for Astro and TypeScript |
+| `npm run lint` | ESLint |
+| `npm test` | Builds, then runs the browser, accessibility and link tests |
+| `npm run capture` | Retakes project screenshots, the social image and the touch icon from the current build |
 
-3. **CarePath — accessible healthcare booking**  
-   Repository: https://github.com/Sachibara0516/CarePath  
-   https://sachibara0516.github.io/CarePath/  
-   Accessibility, service design, inclusive forms, content design, progressive disclosure, and mobile-first decision making.
+The tests need Playwright's Chromium once: `npx playwright install chromium`.
 
-4. **FinWell — financial wellness dashboard**  
-   Repository: https://github.com/Sachibara0516/FinWell  
-   https://sachibara0516.github.io/FinWell/  
-   Behavioral design, trust patterns, plain-language UX, privacy controls, scenario planning, and data storytelling.
+## Where things are
 
-5. **Resolve — IT service-desk workflow**  
-   Repository: https://github.com/Sachibara0516/Resolve  
-   https://sachibara0516.github.io/Resolve/  
-   Service blueprints, ticket intake, operational workflows, search and filtering, state management, and usability heuristics.
+```text
+src/data/         All content: profile, skills, experience, credentials, projects, contact topics
+src/components/   One component per home page section
+src/pages/        Home, project case studies, 404, sitemap and robots
+src/lib/          Embroidery generator (SVG stitches drawn at build time) and base-path helper
+src/styles/       Design tokens for the light and dark themes, base styles
+public/demos/     Five standalone interactive prototypes (plain HTML, CSS and JavaScript)
+tests/            Playwright and axe tests
+tools/            Screenshot capture
+```
 
-Each project is a complete, independently accessible web experience with its own direct URL, interactive interface, responsive states, and UX case-study content. Portfolio cards open these sites in a separate browser tab.\n\n## Portfolio coverage
+The site is static. It has no backend, database, analytics or environment variables.
 
-The portfolio includes the important professional information from Meco’s CV:
+## Change the content
 
-- Professional profile and contact email
-- Experience at Pru Life UK, Concentrix, Off-Cockpit Betting Station, and Canon Business Machine Philippines
-- BS Information Technology, Cum Laude recognition, GWA 1.40, CSS NC II education, and senior-high background
-- Original PyreWall and StudySync product work
-- UI/UX, development, IT support, infrastructure, cybersecurity, and media-tool skills
-- All listed professional certificates
+- **Text, dates, skills, certificates:** edit the matching file in `src/data/`.
+- **Email address:** `email` in `src/data/profile.ts`. Leave it blank to remove the address and the contact form; the section then points to GitHub only.
+- **A project:** edit `src/data/projects.ts`. If its prototype changes, run `npm run build && npm run capture`.
+- **Portrait:** replace `src/assets/portrait.jpg` (4:5 works best) and update the photo credit in `src/components/Footer.astro`.
 
-Private street-address, phone-number, and reference-contact details are intentionally excluded from the public website. Professional references are available upon request.
+The contact form does not send anything itself. It checks the fields and opens a prepared message in the visitor's email app.
 
-## UX disciplines demonstrated
+## Projects
 
-Problem framing, research planning, stakeholder context, information architecture, journey mapping, service blueprints, user flows, responsive UI, visual design, content design, interaction design, accessibility, design systems, prototyping, usability evaluation, implementation handoff, and QA thinking.
+Each project has a case study at `/projects/<name>/` and a prototype at `/demos/<name>/`. The prototypes use sample data only. Search engines index the case studies, not the prototypes.
 
-## Deployment
+| Project | Source |
+| --- | --- |
+| PyreWall | [Desktop application](https://github.com/Sachibara/Pyrewall) in Python, PyQt6, SQLite and WinDivert |
+| StudySync | `public/demos/studysync` |
+| CarePath | [Sachibara0516/CarePath](https://github.com/Sachibara0516/CarePath) |
+| FinWell | [Sachibara0516/FinWell](https://github.com/Sachibara0516/FinWell) |
+| Resolve | [Sachibara0516/Resolve](https://github.com/Sachibara0516/Resolve) |
 
-Pushes to `main` automatically deploy to Vercel through the repository’s connected Vercel project. GitHub Pages remains configured as a public mirror.
+## Privacy
 
-## Stack
+Phone number, home address, reference contacts, the NC II certificate number and the learner ID stay out of this site. The NC II image is cropped for that reason. Keep it that way when adding files.
 
-- Semantic HTML5
-- Responsive CSS3
-- Accessible vanilla JavaScript
-- GitHub Actions for the Pages mirror
-- Vercel for production deployment
+## Still to confirm
+
+- The email address is meant for public display.
+- Canon Business Machine Philippines start date: June 2021 is shown; the previous site said July 2021.
+- Meco's role and any collaborators on PyreWall and StudySync, so the case studies can credit them.
+- A LinkedIn address and a downloadable CV, if either should be linked.
