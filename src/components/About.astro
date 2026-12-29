@@ -1,27 +1,26 @@
 ---
-import { Picture } from 'astro:assets';
-import portrait from '../assets/portrait.jpg';
+import Roll from './Roll.astro';
+import { education } from '../data/credentials';
+import { experience } from '../data/experience';
 import { profile } from '../data/profile';
+
+const facts = [
+  { term: 'Education', text: `${education[0].title}, ${education[0].school}` },
+  { term: 'Honours', text: 'Cum Laude, GWA 1.40' },
+  { term: 'Now', text: `${experience[0].role} at ${experience[0].company}` },
+  { term: 'Focus', text: 'IT support, network basics and UI/UX design' },
+  { term: 'Principle', text: 'Listen first, then explain the next step in plain words.' },
+];
 ---
-<section id="about" aria-labelledby="about-title">
-  <div class="photo"><Picture src={portrait} formats={['webp']} widths={[480, 800, 1200, 1500]} sizes="(max-width: 860px) 100vw, 42vw" alt="Meco Buendia, smiling, in a champagne lace top and pearl necklace" quality={76} /></div>
-  <div class="text">
-    <h2 id="about-title">{profile.aboutTitle}</h2>
-    <div class="prose">
-      <p>{profile.intro}</p>
-      {profile.about.map((text) => <p>{text}</p>)}
+<section class="section line" id="about" aria-labelledby="aboutTitle"><div class="wrap about2">
+  <div class="reveal">
+    <span class="eyebrow">04 — About</span>
+    <h2 class="section-title" id="aboutTitle"><span class="rise"><span>Technical by training.</span></span><span class="rise"><span>Clear by <span class="serif">habit.</span></span></span></h2>
+    {profile.about.map((text) => <p class="about-copy">{text}</p>)}
+    <div class="hero-actions">
+      <a class="btn primary magnetic" href="#contact" data-cursor="let's go"><Roll text="Start a conversation" /><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="btn secondary" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
     </div>
   </div>
-</section>
-<style>
-  section { --focus: var(--rose); display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); background: var(--wine); color: var(--on-wine); }
-  .photo { position: relative; overflow: hidden; min-height: 100%; }
-  /* Scaled from the top so the studio mark falls outside the frame; the footer credits the photographer. */
-  .photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(1.1); transform-origin: 50% 0; }
-  .text { display: flex; flex-direction: column; justify-content: space-between; gap: 3.5rem; min-height: min(100svh, 62rem); padding: clamp(3rem, 5vw, 5rem) var(--gutter) clamp(3rem, 5vw, 5rem) clamp(2rem, 5vw, 5rem); }
-  h2 { font-size: var(--step-4); line-height: 0.98; }
-  .prose { columns: 2; column-gap: 2.75rem; line-height: 1.5; }
-  .prose p { break-inside: avoid; margin-bottom: 1.1rem; }
-  @media (max-width: 1150px) { .prose { columns: 1; } }
-  @media (max-width: 860px) { section { grid-template-columns: minmax(0, 1fr); } .photo { min-height: 0; aspect-ratio: 1 / 1.1; } .text { min-height: 0; gap: 2rem; padding-inline: var(--gutter); } }
-</style>
+  <dl class="facts reveal">{facts.map(({ term, text }) => <div><dt class="mono">{term}</dt><dd>{text}</dd></div>)}</dl>
+</div></section>

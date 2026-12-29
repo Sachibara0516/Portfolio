@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { demos, pages, slugs } from './pages';
+import { demos, pages } from './pages';
 
 const violations = async (page: Page) => {
   const { violations: found } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
@@ -20,20 +20,28 @@ for (const colorScheme of ['light', 'dark'] as const) {
   }
 }
 
-for (const width of [390, 1440]) {
-  test(`open strips and running demos have no axe violations, ${width}px`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('./');
-    for (const slug of slugs) {
-      const strip = page.locator(`[data-strip="${slug}"]`);
-      await strip.locator('h2 button').click();
-      expect(await violations(page), slug).toEqual([]);
-      await strip.getByRole('link', { name: 'Use it right here' }).click();
-      await expect(strip.frameLocator('iframe').locator('main')).toBeVisible();
-      expect(await violations(page), `${slug} running`).toEqual([]);
-    }
-  });
+for (const colorScheme of ['light', 'dark'] as const) {
+  for (const width of [390, 1440]) {
+    test(`dialogs, clock and guide have no axe violations, ${colorScheme}, ${width}px`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('./');
+      const open = async (selector: string, dialog: string) => {
+        await page.locator(selector).first().focus();
+        await page.keyboard.press('Enter');
+        await expect(page.locator(dialog)).toBeVisible();
+        await page.waitForTimeout(400); // focusing scrolls the page, which fades the clock in or out
+        expect(await violations(page), dialog).toEqual([]);
+        await page.keyboard.press('Escape');
+        await expect(page.locator(dialog)).toBeHidden();
+      };
+      await open('#work [data-case]', '#caseStudy');
+      await open('[data-cert]', '#certViewer');
+      await open('#contact [data-assistant-open]', '#assistant');
+      await page.evaluate(() => window.scrollTo(0, 2000));
+      if (width > 700) await open('#worldClockToggle', '#worldClockPanel');
+    });
+  }
 }
 
 // Each prototype is checked in every view a visitor can reach, not only the first one.

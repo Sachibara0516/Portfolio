@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
-import familjen from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
+import display from '../assets/fonts/chakra-petch-latin-600-normal.woff2?url';
+import text from '../assets/fonts/red-hat-text-latin-wght-normal.woff2?url';
+import Backdrop from '../components/Backdrop.astro';
+import Guide from '../components/Guide.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { profile } from '../data/profile';
@@ -15,6 +18,7 @@ interface Props {
 }
 const { title, description, path, noindex = false, jsonLd } = Astro.props;
 // The Vercel domain is canonical, including on the GitHub Pages mirror.
+const home = path === '/';
 const canonical = new URL(path, Astro.site).href;
 const image = new URL('/og.png', Astro.site).href;
 ---
@@ -36,22 +40,24 @@ const image = new URL('/og.png', Astro.site).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={profile.headline} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#5d1733" />
+    <meta name="theme-color" content="#0c0a0b" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
-    <link rel="preload" href={familjen} as="font" type="font/woff2" crossorigin />
+    {[display, text].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <script is:inline src={url('/theme.js')}></script>
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body>
+    <Backdrop />
     <a class="skip" href="#main">Skip to content</a>
-    <Header home={path === '/'} />
+    <Header home={home} />
     <main id="main" tabindex="-1"><slot /></main>
-    <Footer />
+    <slot name="after" />
+    <Guide />
+    <Footer home={home} />
+    <script>
+      import '../scripts/site.js';
+      import '../scripts/motion.js';
+    </script>
   </body>
 </html>
-<style>
-  .skip { position: fixed; z-index: 100; inset: 0.5rem auto auto 0.5rem; padding: 0.8rem 1.2rem; background: var(--accent); color: var(--ground); transform: translateY(-200%); }
-  .skip:focus { transform: none; }
-  main:focus { outline: none; }
-</style>

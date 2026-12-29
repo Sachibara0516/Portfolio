@@ -1,0 +1,12 @@
+---
+import SectionHead from './SectionHead.astro';
+import { topics } from '../data/topics';
+---
+<section class="section line" id="services" aria-labelledby="servicesTitle"><div class="wrap">
+  <SectionHead id="servicesTitle" eyebrow="02 — What I do" first="Four kinds of work." second="One way of" accent="listening." text="Each figure below comes from a project, role or credential on this page." />
+  <div class="svc-grid">
+    {topics.map(({ area, title, text, figure, source }, index) => (
+      <article class="svc reveal"><span class="svc-n mono" aria-hidden="true">0{index + 1}</span><span class="mono svc-cat">{area}</span><h3>{title}</h3><p>{text}</p><div class="svc-fig"><strong>{figure}</strong><span>{source}</span></div></article>
+    ))}
+  </div>
+</div></section>

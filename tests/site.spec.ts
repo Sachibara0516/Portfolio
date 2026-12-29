@@ -5,7 +5,8 @@ import { demos, pages, slugs } from './pages';
 for (const path of [...pages, ...demos]) {
   test(`/${path} loads cleanly and never scrolls sideways`, async ({ page }) => {
     const problems: string[] = [];
-    page.on('console', (message) => { if (['error', 'warning'].includes(message.type())) problems.push(message.text()); });
+    // The test machine draws WebGL in software and logs a driver notice about its own speed.
+    page.on('console', (message) => { if (['error', 'warning'].includes(message.type()) && !message.text().includes('GPU stall')) problems.push(message.text()); });
     page.on('pageerror', (error) => problems.push(error.message));
     page.on('response', (response) => { if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`); });
     for (const width of [320, 390, 768, 1024, 1440, 1920]) {
@@ -66,93 +67,105 @@ test('an unknown address shows the 404 page', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nothing at this address');
 });
 
-test('the strips open one at a time and lead to case studies, demos and back', async ({ page }) => {
+test('filters and arrow keys move through the projects', async ({ page }) => {
   await page.goto('./');
-  await expect(page.locator('.strip.open')).toHaveCount(1);
-  for (const [slug, name] of [['pyrewall', 'PyreWall'], ['resolve', 'Resolve'], ['finwell', 'FinWell']]) {
-    const button = page.locator('#work').getByRole('button', { name, exact: true });
-    await button.focus();
-    await page.keyboard.press('Enter');
-    await expect(button).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('#work [aria-expanded="true"]')).toHaveCount(1);
-    await expect(page.locator(`#panel-${slug}`).getByRole('link', { name: 'Use it right here' })).toBeVisible();
+  await expect(page.locator('#workIndex')).toHaveText('01 / 05');
+  await page.locator('#workTrack').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#workName')).toHaveText('StudySync');
+  for (const [filter, count] of [['IT & security', 2], ['Education', 1], ['Health & finance', 2], ['All', 5]] as const) {
+    const button = page.locator('.filters').getByRole('button', { name: filter });
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.filters [aria-pressed="true"]')).toHaveCount(1);
+    await expect(page.locator('#projectCount')).toHaveText(new RegExp(`^${count} project`));
+    await expect(page.locator('#workIndex')).toHaveText(`01 / 0${count}`);
   }
-  await page.getByRole('link', { name: 'FinWell case study' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('FinWell');
-  await page.getByRole('link', { name: 'Open the demo' }).click();
-  await expect(page).toHaveURL(/\/demos\/finwell\/$/);
+});
+
+test('case studies open over the page, step through all five and return focus', async ({ page }) => {
+  await page.goto('./');
+  const button = page.getByRole('link', { name: 'Case study: PyreWall' });
+  await button.focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.locator('#caseStudy');
+  const seen = new Set<string>();
+  for (let step = 0; step < slugs.length; step += 1) {
+    seen.add((await dialog.locator('#caseTitle').textContent())!);
+    await expect(dialog.locator('.case-sec')).toHaveCount(6);
+    await dialog.locator('#caseNext').click();
+  }
+  expect(seen.size).toBe(slugs.length);
+  await expect(dialog.locator('#caseTitle')).toHaveText('PyreWall');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
+test('a case study leads to its page, the demo and back', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'Case study: PyreWall' }).focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('link', { name: 'Open full page' }).click();
+  await expect(page).toHaveURL(/\/projects\/pyrewall\/$/);
+  await page.getByRole('link', { name: 'Explore demo' }).click();
+  await expect(page).toHaveURL(/\/demos\/pyrewall\/$/);
   await page.getByRole('link', { name: /case study/i }).click();
-  await expect(page).toHaveURL(/\/projects\/finwell\/$/);
+  await expect(page).toHaveURL(/\/projects\/pyrewall\/$/);
 });
 
 const { headers } = JSON.parse(readFileSync('vercel.json', 'utf8')) as { headers: { headers: { key: string; value: string }[] }[] };
-for (const width of [390, 1440]) {
-  test(`every demo runs inside its strip under the production security headers, ${width}px`, async ({ page }) => {
-    const problems: string[] = [];
-    page.on('console', (message) => { if (message.type() === 'error') problems.push(message.text()); });
-    await page.route('**/*', async (route) => {
-      const response = await route.fetch();
-      await route.fulfill({ response, headers: { ...response.headers(), ...Object.fromEntries(headers[0].headers.map(({ key, value }) => [key.toLowerCase(), value])) } });
-    });
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('./');
-    await expect(page.locator('iframe')).toHaveCount(0);
-    for (const slug of slugs) {
-      const strip = page.locator(`[data-strip="${slug}"]`);
-      await strip.locator('h2 button').click();
-      await strip.getByRole('link', { name: 'Use it right here' }).click();
-      await expect(strip.getByRole('button', { name: 'Close demo' })).toBeFocused();
-      const frame = strip.frameLocator('iframe');
-      await expect(frame.locator('main')).toBeVisible();
-      await expect(frame.getByRole('link', { name: 'Back to case study' })).toBeHidden();
-      const inner = page.frames().find((item) => item.url().includes(`/demos/${slug}/`))!;
-      expect(await inner.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), slug).toBe(0);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), slug).toBe(0);
-    }
-    const last = page.locator('[data-strip="resolve"]');
-    await last.frameLocator('iframe').locator('#openTicketDialog').click();
-    await expect(last.frameLocator('iframe').locator('#ticketDialog')).toBeVisible();
-    await page.locator('[data-strip="carepath"] h2 button').click();
-    await expect(page.locator('iframe')).toHaveCount(0);
-    expect(problems).toEqual([]);
+test('the whole page runs under the production security headers, animation included', async ({ page }) => {
+  const problems: string[] = [];
+  page.on('console', (message) => { if (message.type() === 'error') problems.push(message.text()); });
+  page.on('pageerror', (error) => problems.push(error.message));
+  await page.route('**/*', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, headers: { ...response.headers(), ...Object.fromEntries(headers[0].headers.map(({ key, value }) => [key.toLowerCase(), value])) } });
   });
-}
-
-test('contact form explains missing fields, then prepares the email', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('./');
-  const form = page.locator('#contact-form');
-  await page.getByRole('button', { name: 'Write the email' }).click();
-  await expect(page.getByLabel('Your name')).toBeFocused();
-  await expect(page.getByLabel('Your name')).toHaveAttribute('aria-invalid', 'true');
-  await expect(page.getByText('Write a short message first.')).toBeVisible();
-
-  await page.locator('[data-topic]').nth(1).click();
-  await expect(page.getByLabel('Topic')).toHaveValue((await page.locator('[data-topic]').nth(1).getAttribute('data-topic'))!);
-  await page.getByLabel('Your name').fill('Ana & Co');
-  await expect(page.getByLabel('Your name')).toHaveAttribute('aria-invalid', 'false');
-  await page.getByLabel('Message').fill('Hello?\nLine two');
-  await page.getByRole('button', { name: 'Write the email' }).click();
-  await expect(form.getByRole('status')).toContainText('email app');
-  const mail = new URL((await form.getAttribute('data-last-href'))!);
-  expect(mail.protocol).toBe('mailto:');
-  expect(mail.searchParams.get('subject')).toBe('UI/UX design: message from Ana & Co');
-  expect(mail.searchParams.get('body')).toContain('Hello?\nLine two');
+  for (const id of ['stage', 'work', 'skills', 'credentials', 'contact']) {
+    await page.evaluate((target) => document.getElementById(target)!.scrollIntoView({ behavior: 'instant' }), id);
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), id).toBe(0);
+  }
+  expect(problems).toEqual([]);
 });
 
-test('copy address puts the email on the clipboard', async ({ page, context }) => {
+test('the guide answers every suggested question and admits what it does not cover', async ({ page }) => {
+  await page.goto('./');
+  await page.locator('#contact').getByRole('button', { name: 'Ask about my work first' }).click();
+  const dialog = page.locator('#assistant');
+  await expect(dialog).toContainText('not an AI');
+  const log = page.locator('#chatLog');
+  const ask = async (question: string) => { await page.locator('#chatInput').fill(question); await page.keyboard.press('Enter'); };
+  const { answers } = JSON.parse((await page.locator('#guideAnswers').textContent())!) as { answers: { question: string; text: string }[] };
+  for (const { question, text } of answers) { await ask(question); await expect(log.locator('.msg').last(), question).toContainText(text); }
+  await ask('zzzz');
+  await expect(log.locator('.msg').last()).toContainText('doesn’t cover that');
+  await ask('Tell me about Resolve');
+  await log.locator('.msg').last().getByRole('link', { name: /case study/i }).click();
+  await expect(page).toHaveURL(/\/projects\/resolve\/$/);
+});
+
+test('the email link and copy button carry the right address', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('./');
-  await page.locator('[data-copy]').click();
-  await expect(page.locator('[data-copy]')).toHaveText('Address copied');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await page.locator('[data-copy]').getAttribute('data-copy'));
+  const address = (await page.locator('#copyEmail').getAttribute('data-email'))!;
+  await expect(page.getByRole('link', { name: 'Write me an email' })).toHaveAttribute('href', new RegExp(`^mailto:${address}\\?subject=`));
+  await page.locator('#copyEmail').click();
+  await expect(page.locator('#copyState')).toContainText(/copied/i);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
 });
 
 test('certificates open in a dialog, close with Escape and return focus', async ({ page }) => {
   await page.goto('./');
-  const link = page.locator('[data-cert]').first();
+  const link = page.getByRole('link', { name: /Computer Systems Servicing/ }).and(page.locator('[data-cert]')); // the carousel re-orders its cards
   await link.focus();
   await page.keyboard.press('Enter');
-  const dialog = page.getByRole('dialog');
+  const dialog = page.locator('#certViewer');
   await expect(dialog).toBeVisible();
   await expect.poll(() => dialog.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(300);
   await page.keyboard.press('Escape');
@@ -163,17 +176,17 @@ test('certificates open in a dialog, close with Escape and return focus', async 
 test('the theme choice survives navigation', async ({ page }) => {
   await page.goto('./');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('button', { name: 'Dark theme' }).click();
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await page.goto('./projects/resolve/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.getByRole('button', { name: 'Dark theme' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
 });
 
 test('the mobile menu opens, closes and navigates', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
-  const menu = page.getByRole('button', { name: 'Menu' });
-  const link = page.locator('#site-nav').getByRole('link', { name: 'Skills' });
+  const menu = page.locator('#menuToggle');
+  const link = page.locator('#mobileNav').getByRole('link', { name: 'Skills' });
   await expect(link).toBeHidden();
   await menu.click();
   await expect(link).toBeVisible();
@@ -198,10 +211,10 @@ test('content is complete without JavaScript', async ({ browser, baseURL }) => {
   const page = await context.newPage();
   await page.goto(baseURL!);
   await expect(page.locator('#work h3:visible')).toHaveCount(5);
-  await page.getByRole('link', { name: 'Use it right here' }).first().click();
+  await page.getByRole('link', { name: 'Explore demo: PyreWall' }).click();
   await expect(page).toHaveURL(/\/demos\/pyrewall\/$/);
   await page.goBack();
-  await expect(page.locator('#contact').getByRole('link', { name: 'GitHub profile' })).toBeVisible();
+  await expect(page.locator('#contact').getByRole('link', { name: 'GitHub' })).toBeVisible();
   await context.close();
 });
 

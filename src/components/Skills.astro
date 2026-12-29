@@ -1,28 +1,26 @@
 ---
-import { skills } from '../data/skills';
+import SectionHead from './SectionHead.astro';
+import { logos, skills } from '../data/skills';
 import { url } from '../lib/url';
 ---
-<section class="section" id="skills" aria-labelledby="skills-title">
-  <div class="wrap">
-    <h2 id="skills-title">What I work with</h2>
-    <div class="groups">
-      {skills.map(({ group, items, related }) => (
-        <div>
-          <h3>{group}</h3>
-          <p class="items">{items.join(', ')}</p>
-          <p class="related">Related: {related.map(({ label, href }, i) => <>{i > 0 && ', '}<a href={url(href)}>{label}</a></>)}</p>
-        </div>
-      ))}
-    </div>
+<section class="section line" id="skills" aria-labelledby="skillsTitle"><div class="wrap">
+  <SectionHead id="skillsTitle" eyebrow="03 — Skills" first="Skills, with" second="the" accent="proof." text="Four disciplines. Each one links to the role, project or certificate where it was used." />
+  <div class="logo-wall reveal" role="group" aria-label="Tools and languages">
+    {logos.map((row, index) => (
+      <div class:list={['logo-row', { 'is-reverse': index === 1 }]}><ul class="logo-set">
+        {row.map(({ id, name, dark, light }) => <li class="logo" style={`--ld:${dark};--ll:${light}`}><svg aria-hidden="true"><use href={url(`/stack.svg#${id}`)} /></svg><span class="sr-only">{name}</span></li>)}
+      </ul></div>
+    ))}
   </div>
-</section>
-<style>
-  section { background: var(--ground-tint); }
-  h2 { font-size: var(--step-4); }
-  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.75rem, 5vw, 4.5rem) clamp(2rem, 6vw, 6rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-  h3 { font-size: var(--step-2); }
-  .items { margin-top: 0.8rem; font-size: var(--step-1); line-height: 1.5; }
-  .related { margin-top: 0.9rem; color: var(--ink-soft); line-height: 1.8; }
-  .related a { color: var(--accent); font-weight: 700; }
-  @media (max-width: 760px) { .groups { grid-template-columns: minmax(0, 1fr); } }
-</style>
+  <div class="skill-matrix">
+    {skills.map(({ group, text, items, related }, index) => (
+      <article class="skill-row reveal">
+        <span class="skill-n mono" aria-hidden="true">0{index + 1}</span>
+        <div><h3>{group}</h3><p>{text}</p></div>
+        <div class="tags">{items.map((item) => <span class="tag">{item}</span>)}</div>
+        <p class="proof"><span class="mono">Used in</span>{related.map(({ label, href }, place) => <Fragment>{place > 0 && ', '}<a class="proof-link" href={url(href)} data-case={href.startsWith('/projects/') ? href.split('/')[2] : undefined}>{label}</a></Fragment>)}</p>
+      </article>
+    ))}
+  </div>
+</div></section>
+<section class="pull line" aria-label="Statement"><div class="wrap"><p class="pull-text" id="pullText">I work between a <em>system</em> and the <em>person</em> trying to use it, and make sure each one makes <em>sense</em> to the other.</p></div></section>

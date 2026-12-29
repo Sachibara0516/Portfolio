@@ -30,8 +30,9 @@ The tests need Playwright's Chromium once: `npx playwright install chromium`.
 
 ```text
 src/data/         All content: profile, skills, experience, credentials, projects, contact topics
-src/components/   One component per home page section
+src/components/   One component per home page section, plus the case study dialog and the guide
 src/pages/        Home, project case studies, 404, sitemap and robots
+src/scripts/      site.js (theme, menu, filters, dialogs, guide, clock), motion.js (background, scroll, carousels), desk-scene.js (3D desk)
 src/lib/          Base-path helper
 src/styles/       Design tokens for the light and dark themes, base styles
 public/demos/     Five standalone interactive prototypes (plain HTML, CSS and JavaScript)
@@ -44,11 +45,11 @@ The site is static. It has no backend, database, analytics or environment variab
 ## Change the content
 
 - **Text, dates, skills, certificates:** edit the matching file in `src/data/`.
-- **Email address:** `email` in `src/data/profile.ts`. Leave it blank to remove the address and the contact form; the section then points to GitHub only.
+- **Email address:** `email` in `src/data/profile.ts`. Leave it blank to remove the address; the contact section then points to GitHub only.
 - **A project:** edit `src/data/projects.ts`. If its prototype changes, run `npm run build && npm run capture`.
 - **Portrait:** replace `src/assets/portrait.jpg` and update the photo credit in `src/components/Footer.astro`.
-
-The contact form does not send anything itself. It checks the fields and opens a prepared message in the visitor's email app.
+- **Guide answers:** `src/data/answers.ts`. The guide matches keywords in the browser. It is not an AI and sends nothing.
+- **Colours:** the tokens at the top of `src/styles/global.css`, one set per theme. The 3D desk has its own copies in `src/scripts/desk-scene.js`, and the background in `src/scripts/motion.js`.
 
 ## Projects
 
@@ -73,6 +74,8 @@ Phone number, home address, reference contacts, the NC II certificate number and
 - Meco's role and any collaborators on PyreWall and StudySync, so the case studies can credit them.
 - A LinkedIn address and a downloadable CV, if either should be linked.
 
-## The project strips
+## The design
 
-The home page opens on five strips, one per project (`src/components/Work.astro`). "Use it right here" loads that project's demo from `public/demos/` in a frame; nothing loads before the click. Without JavaScript the strips are plain sections and the button is a link to the demo. `vercel.json` allows framing by this site only.
+The interface is adapted from another portfolio at its owner's request, recoloured and rewritten with this site's content. three.js draws the desk and Lenis smooths the scroll; both load only when they are used. With reduced motion turned on, the animation stops and everything stays readable. Without WebGL a drawn laptop takes the desk's place. Without JavaScript the page is still complete.
+
+Fonts: Chakra Petch, Red Hat Text and Red Hat Mono (SIL Open Font License). Tool logos: Simple Icons (CC0) and Devicon (MIT); logos belong to their owners.

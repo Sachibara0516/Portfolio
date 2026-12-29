@@ -1,83 +1,33 @@
 ---
+import Icon from './Icon.astro';
+import Roll from './Roll.astro';
 import { nav } from '../data/nav';
 import { profile } from '../data/profile';
 import { url } from '../lib/url';
+
 interface Props { home: boolean }
 const { home } = Astro.props;
-const link = (id: string) => (home ? `#${id}` : url(`/#${id}`));
+const to = (id: string) => (home ? `#${id}` : url(`/#${id}`));
 ---
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="name" href={home ? '#main' : url('/')}>{profile.name}</a>
-    <nav id="site-nav" aria-label="Main">
-      <ul>{nav.map(({ label, id }) => <li><a href={link(id)} data-section={id}>{label}</a></li>)}</ul>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand2" href={home ? '#home' : url('/')}>
+      <span class="brand2-mark" aria-hidden="true">{profile.initials}</span>
+      <span class="brand2-text"><strong>{profile.shortName}</strong><small>IT · Design · Teaching</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      {nav.map(({ label, id }) => <a href={to(id)}>{label}</a>)}
     </nav>
-    <div class="tools">
-      <button class="theme" type="button" aria-label="Dark theme" aria-pressed="false">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor" /></svg>
-      </button>
-      <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <div class="nav-end">
+      <button class="btn primary nav-ask" type="button" data-assistant-open aria-haspopup="dialog"><Roll text="Ask about my work" /></button>
+      <button class="icon-btn" type="button" id="themeToggle" aria-label="Switch theme"><Icon name="sun" /></button>
+      <button class="icon-btn menu-btn" type="button" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav"><Icon name="menu" /></button>
     </div>
   </div>
 </header>
-
-<script>
-  const root = document.documentElement;
-  const theme = document.querySelector<HTMLButtonElement>('.theme')!;
-  const menu = document.querySelector<HTMLButtonElement>('.menu')!;
-  const nav = document.querySelector<HTMLElement>('#site-nav')!;
-
-  const syncTheme = () => theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
-  syncTheme();
-  theme.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch { /* the choice lasts for this page only */ }
-    syncTheme();
-  });
-
-  const setMenu = (open: boolean) => {
-    menu.setAttribute('aria-expanded', String(open));
-    menu.textContent = open ? 'Close' : 'Menu';
-    nav.classList.toggle('open', open);
-  };
-  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
-  nav.addEventListener('click', (event) => { if ((event.target as Element).closest('a')) setMenu(false); });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
-  });
-  document.addEventListener('click', (event) => { if (!(event.target as Element).closest('.site-header')) setMenu(false); });
-
-  // Mark the section being read.
-  const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-section]')];
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      const link = links.find((item) => item.dataset.section === entry.target.id);
-      if (entry.isIntersecting) link?.setAttribute('aria-current', 'true');
-      else link?.removeAttribute('aria-current');
-    });
-  }, { rootMargin: '-45% 0px -54% 0px' });
-  links.forEach((link) => { const section = document.getElementById(link.dataset.section!); if (section) observer.observe(section); });
-</script>
-
-<style>
-  .site-header { position: sticky; z-index: 50; top: 0; background: var(--ground); view-transition-name: header; }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; width: auto; min-height: 4rem; margin-inline: var(--gutter); }
-  .name { padding-block: 0.75rem; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; text-decoration: none; white-space: nowrap; }
-  nav { margin-left: auto; }
-  ul { display: flex; gap: clamp(0.9rem, 2vw, 1.9rem); }
-  nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
-  nav a:hover, nav a[aria-current] { text-decoration-color: currentColor; }
-  .tools { display: flex; align-items: center; gap: 0.5rem; }
-  .tools button { min-width: 2.75rem; min-height: 2.75rem; border: 0; background: none; }
-  .theme { display: grid; place-items: center; padding: 0; }
-  .menu { display: none; font-weight: 700; }
-  @media (max-width: 860px) {
-    .menu { display: block; min-width: 4rem !important; text-align: right; }
-    .bar { gap: 0.5rem; }
-    .tools { gap: 0; }
-    nav { position: absolute; inset: 100% 0 auto; display: none; margin: 0; padding: 0.5rem var(--gutter) 1.5rem; border-bottom: 3px solid var(--line); background: var(--ground); }
-    nav.open { display: block; }
-    ul { display: grid; gap: 0; }
-    nav a { min-height: 3.25rem; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; }
-  }
-</style>
+<nav class="mobile-nav" id="mobileNav" data-lenis-prevent aria-label="Mobile navigation">
+  <ol>{nav.map(({ label, id }) => <li><a href={to(id)}>{label}</a></li>)}</ol>
+  <div class="mobile-foot"><span>{profile.name}</span><button class="btn primary" type="button" data-assistant-open aria-haspopup="dialog">Ask about my work</button></div>
+</nav>

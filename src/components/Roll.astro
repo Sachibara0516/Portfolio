@@ -1,0 +1,6 @@
+---
+/* A label that rolls up to an identical copy on hover. */
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<span class="roll"><span>{text}</span><span aria-hidden="true">{text}</span></span>

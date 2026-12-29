@@ -1,0 +1,10 @@
+---
+const solid = ['IT Support', 'UI/UX Design', 'Network Troubleshooting', 'Prototyping', 'Financial Advisory', 'ESL Teaching'];
+const glass = ['Figma', 'Python', 'Active Directory', 'Firewalls', 'Service desks', 'Documentation'];
+// Four repeats: the track moves by half its width, which lands on an identical frame.
+const repeat = (items: string[]) => Array.from({ length: 4 }, () => items).flat();
+---
+<div class="tapes" id="tapes" role="img" aria-label={`Specialties: ${solid.join(', ')}`}>
+  <div class="tape-a"><div class="tape tape-solid"><div class="tape-track">{repeat(solid).map((item) => <span class="tape-item">{item}<span class="tape-star">✦</span></span>)}</div></div></div>
+  <div class="tape-b"><div class="tape tape-glass"><div class="tape-track reverse">{repeat(glass).map((item) => <span class="tape-item">{item}<span class="tape-star">✦</span></span>)}</div></div></div>
+</div>

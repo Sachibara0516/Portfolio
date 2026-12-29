@@ -1009,4 +1009,3 @@ canvas { display: block; max-width: 100%; height: auto; }
     .member-actions, .file-actions, .chat-input-area, .group-create { flex-wrap: wrap; }
     .screen input { max-width: 100%; }
 }
-.embedded nav[aria-label='Prototype'] { display: none; }

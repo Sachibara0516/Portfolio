@@ -1,0 +1,14 @@
+---
+/* Shared by the case study pages and the dialog on the home page. */
+import type { Project } from '../data/projects';
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<div class="case-body">
+  <section class="case-sec"><h3><span>01</span>The problem</h3><p>{project.purpose}</p></section>
+  <section class="case-sec"><h3><span>02</span>The approach</h3><p>{project.solution}</p></section>
+  <section class="case-sec"><h3><span>03</span>Key features</h3><ul class="case-features">{project.features.map(({ title, text }) => <li><strong>{title}</strong>{text}</li>)}</ul></section>
+  <section class="case-sec"><h3><span>04</span>Design decisions</h3><ul class="case-challenges">{project.decisions.map(({ title, text }) => <li><b>{title}</b><span>{text}</span></li>)}</ul></section>
+  <section class="case-sec"><h3><span>05</span>Technologies</h3><div class="case-tools">{project.builtWith.map((tool) => <span>{tool}</span>)}</div></section>
+  <section class="case-sec"><h3><span>06</span>Status</h3><div class="case-result"><p>{project.status}</p></div></section>
+</div>

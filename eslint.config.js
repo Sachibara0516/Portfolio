@@ -15,5 +15,7 @@ export default [
   ...astro.configs.recommended,
   ...astro.configs['jsx-a11y-recommended'] ?? [],
   { files: ['**/*.{js,mjs}'], rules: { ...rules, 'no-unused-vars': 'error' } },
+  // Grouped declarations are kept as they are in the shared scene and motion scripts.
+  { files: ['src/scripts/*.js'], rules: { 'prefer-const': 'off' } },
   { files: ['**/*.ts'], languageOptions: { parser: tsParser }, rules },
 ];

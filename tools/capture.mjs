@@ -43,11 +43,12 @@ await Promise.all(Object.entries(details).map(async ([slug, detail]) => {
 
 const social = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light', reducedMotion: 'reduce' });
 await social.goto('http://localhost:4331/', { waitUntil: 'networkidle' });
-await social.addStyleTag({ content: '.site-header,.skip,.links{display:none!important}#work h1{padding:26px 32px!important}.strips{height:550px!important;min-height:0!important}' });
+await social.addStyleTag({ content: '.site-header,.skip,.world-clock,.dock,.tapes,.hero-proof{display:none!important}.hero{min-height:630px!important;padding:44px 0 0!important}.hero-portrait{width:330px!important}.hero-copy{font-size:19px!important}' });
 await social.screenshot({ path: publicFile('og.png') });
 
 const icon = await browser.newPage({ viewport: { width: 180, height: 180 } });
 await icon.goto('http://localhost:4331/favicon.svg');
+await icon.evaluate(() => document.querySelector('rect').setAttribute('rx', '0'));
 await icon.screenshot({ path: publicFile('apple-touch-icon.png') });
 
 await browser.close();

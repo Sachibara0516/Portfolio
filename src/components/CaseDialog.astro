@@ -1,0 +1,25 @@
+---
+import CaseBody from './CaseBody.astro';
+import { projects } from '../data/projects';
+import { url } from '../lib/url';
+---
+{projects.map((project) => (
+  <template data-study={project.slug} data-name={project.name}>
+    <div class="case-hero">
+      <h2 id="caseTitle">{project.name}</h2>
+      <p class="case-lead">{project.summary}</p>
+      <div class="case-meta"><span class="pill">{project.category}</span>{project.labels.map((label) => <span class="pill pill-demo">{label}</span>)}</div>
+    </div>
+    <CaseBody project={project} />
+    <div class="case-actions case-foot">
+      <a class="btn primary" href={url(`/demos/${project.slug}/`)}>Explore demo ↗</a>
+      <a class="btn secondary" href={url(`/projects/${project.slug}/`)}>Open full page</a>
+      <a class="btn secondary" href={project.source.href} target="_blank" rel="noopener noreferrer">View source ↗</a>
+    </div>
+  </template>
+))}
+<dialog id="caseStudy" data-lenis-prevent class="portfolio-dialog case-dialog" aria-labelledby="caseTitle"><div class="dialog-inner">
+  <div class="dialog-top case-top"><span class="eyebrow" id="caseEyebrow">Case study</span><button type="button" class="dialog-close" data-close="caseStudy" aria-label="Close case study">✕</button></div>
+  <div id="caseContent"></div>
+  <div class="case-foot"><div class="case-nav"><button type="button" id="casePrev"><span aria-hidden="true">←</span> <small id="casePrevName"></small></button><button type="button" id="caseNext"><small id="caseNextName"></small> <span aria-hidden="true">→</span></button></div></div>
+</div></dialog>

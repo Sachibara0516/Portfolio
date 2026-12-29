@@ -1,0 +1,39 @@
+---
+/* Times come from the visitor's own device clock and the browser's time zone data. */
+---
+<aside class="world-clock" aria-label="Live regional clock" id="worldClock">
+<button class="world-clock-toggle" type="button" id="worldClockToggle" aria-expanded="false" aria-controls="worldClockPanel"><span class="sr-only">World clock:</span>
+<span class="clock-pulse" aria-hidden="true"></span><span class="clock-main"><span class="clock-label">EASTERN TIME</span><time id="clockEastern">--:--:--</time></span>
+<span class="clock-divider" aria-hidden="true"></span><span class="clock-main clock-local"><span class="clock-label" id="clockLocalLabel">YOUR LOCAL TIME</span><time id="clockLocal">--:--:--</time></span><span class="clock-chevron" aria-hidden="true">⌃</span>
+</button>
+<div class="world-clock-panel" id="worldClockPanel" data-lenis-prevent hidden>
+<div class="world-clock-heading"><div><span class="mono kicker">Live world clock</span><h2>Where in the world?</h2></div><button type="button" class="clock-close" id="worldClockClose" aria-label="Close world clock">✕</button></div>
+<p class="clock-description">The date, time and DST offset adapt to each region. Based on your device clock.</p>
+<label class="clock-select-label" for="clockZone">Compare a region</label>
+<select data-lenis-prevent id="clockZone" aria-label="Choose a regional time zone">
+<option value="local">My current time zone</option>
+<option value="Asia/Manila">Manila, Philippines</option>
+<option value="America/New_York">New York, USA (Eastern)</option>
+<option value="America/Chicago">Chicago, USA (Central)</option>
+<option value="America/Denver">Denver, USA (Mountain)</option>
+<option value="America/Los_Angeles">Los Angeles, USA (Pacific)</option>
+<option value="America/Toronto">Toronto, Canada</option>
+<option value="Europe/London">London, United Kingdom</option>
+<option value="Europe/Paris">Paris, France</option>
+<option value="Asia/Dubai">Dubai, UAE</option>
+<option value="Asia/Riyadh">Riyadh, Saudi Arabia</option>
+<option value="Asia/Kolkata">Mumbai, India</option>
+<option value="Asia/Singapore">Singapore</option>
+<option value="Asia/Hong_Kong">Hong Kong</option>
+<option value="Asia/Shanghai">Shanghai, China</option>
+<option value="Asia/Tokyo">Tokyo, Japan</option>
+<option value="Australia/Sydney">Sydney, Australia</option>
+<option value="Pacific/Auckland">Auckland, New Zealand</option>
+</select>
+<div class="clock-timecards">
+<div class="clock-timecard"><span class="clock-timecard-title" id="clockRegionTitle">Selected region</span><time id="clockRegionTime">--:--:--</time><span class="clock-timecard-date" id="clockRegionDate">Loading date…</span><span class="clock-timecard-zone" id="clockRegionZone"></span></div>
+<div class="clock-timecard"><span class="clock-timecard-title">New York · Eastern Time</span><time id="clockETTime">--:--:--</time><span class="clock-timecard-date" id="clockETDate">Loading date…</span><span class="clock-timecard-zone" id="clockETZone"></span></div>
+</div>
+<div class="clock-info" id="clockInfo">Your region is detected from your browser's time zone.</div>
+</div>
+</aside>

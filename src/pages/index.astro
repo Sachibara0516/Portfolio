@@ -1,11 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Tapes from '../components/Tapes.astro';
+import Stage from '../components/Stage.astro';
 import Work from '../components/Work.astro';
-import About from '../components/About.astro';
+import Services from '../components/Services.astro';
 import Skills from '../components/Skills.astro';
+import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
 import Credentials from '../components/Credentials.astro';
 import Contact from '../components/Contact.astro';
+import CaseDialog from '../components/CaseDialog.astro';
+import WorldClock from '../components/WorldClock.astro';
 import { profile } from '../data/profile';
 
 const jsonLd = {
@@ -20,10 +26,18 @@ const jsonLd = {
 };
 ---
 <Base title="Meco E. Buendia | IT support and UI/UX design" description={profile.description} path="/" jsonLd={jsonLd}>
+  <Hero />
+  <Tapes />
+  <Stage />
   <Work />
+  <Services />
+  <Skills />
   <About />
   <Experience />
-  <Skills />
   <Credentials />
   <Contact />
+  <Fragment slot="after">
+    <CaseDialog />
+    <WorldClock />
+  </Fragment>
 </Base>

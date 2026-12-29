@@ -1,0 +1,29 @@
+---
+import { answers } from '../data/answers';
+import { profile } from '../data/profile';
+import { url } from '../lib/url';
+
+const links = (items: { label: string; href: string }[]) => items.map(({ label, href }) => ({ label, href: url(href) }));
+const data = {
+  greeting: 'Hi. Pick a question or type a few words about my projects, skills or experience.',
+  answers: answers.map((answer) => ({ ...answer, links: links(answer.links) })),
+  fallback: { text: 'This site doesn’t cover that. The contact section is the best place to ask me directly.', links: links([{ label: 'Go to contact', href: '/#contact' }]) },
+};
+---
+<dialog id="assistant" data-lenis-prevent class="portfolio-dialog assistant-dialog" aria-labelledby="assistantTitle">
+  <div class="dialog-inner assistant-inner">
+    <div class="dialog-top">
+      <div class="ask-card-head"><span class="ask-avatar" aria-hidden="true">{profile.initials}</span><div><h2 id="assistantTitle">Portfolio guide</h2><small>Written answers, not an AI</small></div></div>
+      <button type="button" class="dialog-close" data-close="assistant" aria-label="Close guide">✕</button>
+    </div>
+    <div class="chat" id="chatLog" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
+    <div class="ask-chips" id="chatChips"></div>
+    <form class="chat-form" id="chatForm">
+      <label class="sr-only" for="chatInput">Your question</label>
+      <input id="chatInput" type="text" maxlength="300" autocomplete="off" placeholder="Try “firewall” or “Figma”" />
+      <button class="btn primary" type="submit">Ask</button>
+    </form>
+    <div class="chat-foot"><label class="chat-speak"><input type="checkbox" id="chatSpeak" /> Read answers aloud</label><span>Matched by keyword in your browser. Nothing you type is sent.</span></div>
+  </div>
+  <script is:inline type="application/json" id="guideAnswers" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</dialog>
