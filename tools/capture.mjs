@@ -41,6 +41,17 @@ await Promise.all(Object.entries(details).map(async ([slug, detail]) => {
   await mobile.screenshot({ path: out(`${slug}-mobile`) });
 }));
 
+// The home page scene separates CarePath's real screen into wireframe, layout and finished layers.
+const layers = {
+  wireframe: '.care-app *{color:transparent!important}.care-app :is(h2,h3,p,small,em,button,strong,.care-logo,.booking-card,.progress-step,.option-icon,button>span,button>i){outline:3px solid #fff!important;outline-offset:-1px;border-radius:6px}',
+  layout: '.care-app *{color:transparent!important}.care-app .booking-card{background:rgba(255,255,255,.16)!important;border:2px solid rgba(255,255,255,.5)!important}.care-app :is(h2,h3,p,small,.care-logo,button,.progress-step){background:rgba(255,255,255,.42)!important;border-radius:10px}',
+};
+for (const [name, content] of Object.entries(layers)) {
+  const page = await open('carepath', { width: 390, height: 780 });
+  await page.addStyleTag({ content: `*,*::before,*::after{background:transparent!important;box-shadow:none!important;border-color:transparent!important}${content}` });
+  await page.screenshot({ path: new URL(`../src/assets/scene/carepath-${name}.png`, import.meta.url).pathname, omitBackground: true });
+}
+
 const social = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light', reducedMotion: 'reduce' });
 await social.goto('http://localhost:4331/', { waitUntil: 'networkidle' });
 await social.addStyleTag({ content: '.site-header,.skip,.world-clock,.dock,.tapes,.hero-proof{display:none!important}.hero{min-height:630px!important;padding:44px 0 0!important}.hero-portrait{width:330px!important}.hero-copy{font-size:19px!important}' });

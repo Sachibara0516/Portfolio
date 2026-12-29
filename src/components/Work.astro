@@ -10,7 +10,7 @@ const filters = (Object.keys(fields) as Field[]).map((id) => ({ id, label: field
 const pill = (label: string) => (label === 'Desktop app' ? 'pill pill-desktop' : 'pill pill-demo');
 ---
 <section class="section wrap" id="work" aria-labelledby="workTitle">
-  <SectionHead id="workTitle" eyebrow="01 — Selected work" first="Projects you" second="can" accent="open" end=" & use." text="Five builds across security, IT service, education, health and finance. Each one has a case study and a demo that runs in your browser with sample data." />
+  <SectionHead id="workTitle" eyebrow="01 — Selected work" first="Projects you" second="can" accent="open" end=" & use." text="Five builds across health, finance, IT service, security and education. Each one has a case study and a demo that runs in your browser with sample data." />
   <div class="filters" role="group" aria-label="Filter projects">
     <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="filter-n">{two(projects.length)}</span></button>
     {filters.map(({ id, label, count }) => <button class="filter" type="button" data-filter={id} aria-pressed="false">{label} <span class="filter-n">{two(count)}</span></button>)}

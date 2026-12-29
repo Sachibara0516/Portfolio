@@ -72,7 +72,7 @@ test('filters and arrow keys move through the projects', async ({ page }) => {
   await expect(page.locator('#workIndex')).toHaveText('01 / 05');
   await page.locator('#workTrack').focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#workName')).toHaveText('StudySync');
+  await expect(page.locator('#workName')).toHaveText('FinWell');
   for (const [filter, count] of [['IT & security', 2], ['Education', 1], ['Health & finance', 2], ['All', 5]] as const) {
     const button = page.locator('.filters').getByRole('button', { name: filter });
     await button.click();

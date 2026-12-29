@@ -1,6 +1,12 @@
 /** `related` points to the role, project or certificate behind each group. */
 export const skills = [
   {
+    group: 'UI/UX and multimedia',
+    text: 'Interfaces, layouts and visual material that put the important thing first.',
+    items: ['Figma', 'Canva', 'CapCut', 'OpenShot'],
+    related: [{ label: 'CarePath', href: '/projects/carepath/' }, { label: 'FinWell', href: '/projects/finwell/' }, { label: 'Canva certificates', href: '#credentials' }],
+  },
+  {
     group: 'IT support and infrastructure',
     text: 'Hands-on help for people and machines: hardware, software, accounts and connections, written down so the fix can be repeated.',
     items: ['Technical support', 'Helpdesk operations', 'Hardware troubleshooting', 'Software troubleshooting', 'Network troubleshooting', 'Windows administration', 'Active Directory and organizational units', 'User account management', 'IT asset management', 'Remote desktop support', 'Operating system installation', 'System maintenance', 'Technical documentation'],
@@ -17,12 +23,6 @@ export const skills = [
     text: 'Making network activity visible, so someone can read what is happening and act on it.',
     items: ['Firewall management', 'Network monitoring', 'Packet analysis', 'Traffic logging'],
     related: [{ label: 'PyreWall', href: '/projects/pyrewall/' }, { label: 'Red Team Leaders certificates', href: '#credentials' }],
-  },
-  {
-    group: 'UI/UX and multimedia',
-    text: 'Interfaces, layouts and visual material that put the important thing first.',
-    items: ['Figma', 'Canva', 'CapCut', 'OpenShot'],
-    related: [{ label: 'CarePath', href: '/projects/carepath/' }, { label: 'FinWell', href: '/projects/finwell/' }, { label: 'Canva certificates', href: '#credentials' }],
   },
   {
     group: 'English teaching',

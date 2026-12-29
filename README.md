@@ -1,6 +1,6 @@
 # Meco E. Buendia: portfolio
 
-The portfolio of Meco E. Buendia, a BS Information Technology graduate working in IT network support and UI/UX design, with experience in financial advisory and English teaching.
+The portfolio of Meco E. Buendia, a BS Information Technology graduate working in UI/UX design and IT network support, with experience in financial advisory and English teaching.
 
 - Production: https://sachibuendia.vercel.app/ (Vercel deploys `main`)
 - Mirror: GitHub Pages, built by `.github/workflows/pages.yml`
@@ -22,7 +22,7 @@ npm run dev
 | `npm run check` | Type check for Astro and TypeScript |
 | `npm run lint` | ESLint |
 | `npm test` | Builds, then runs the browser, accessibility and link tests |
-| `npm run capture` | Retakes project screenshots, the social image and the touch icon from the current build |
+| `npm run capture` | Retakes project screenshots, the CarePath layers in the 3D scene, the social image and the touch icon from the current build |
 
 The tests need Playwright's Chromium once: `npx playwright install chromium`.
 
@@ -32,7 +32,7 @@ The tests need Playwright's Chromium once: `npx playwright install chromium`.
 src/data/         All content: profile, skills, experience, credentials, projects, contact topics
 src/components/   One component per home page section, plus the case study dialog and the guide
 src/pages/        Home, project case studies, 404, sitemap and robots
-src/scripts/      site.js (theme, menu, filters, dialogs, guide, clock), motion.js (background, scroll, carousels), desk-scene.js (3D desk)
+src/scripts/      site.js (theme, menu, filters, dialogs, guide, clock), motion.js (background, scroll, carousels), studio-scene.js (3D scene)
 src/lib/          Base-path helper
 src/styles/       Design tokens for the light and dark themes, base styles
 public/demos/     Five standalone interactive prototypes (plain HTML, CSS and JavaScript)
@@ -49,7 +49,7 @@ The site is static. It has no backend, database, analytics or environment variab
 - **A project:** edit `src/data/projects.ts`. If its prototype changes, run `npm run build && npm run capture`.
 - **Portrait:** replace `src/assets/portrait.jpg` and update the photo credit in `src/components/Footer.astro`.
 - **Guide answers:** `src/data/answers.ts`. The guide matches keywords in the browser. It is not an AI and sends nothing.
-- **Colours:** the tokens at the top of `src/styles/global.css`, one set per theme. The 3D desk has its own copies in `src/scripts/desk-scene.js`, and the background in `src/scripts/motion.js`.
+- **Colours:** the tokens at the top of `src/styles/global.css`, one set per theme. The 3D scene has its own copies in `src/scripts/studio-scene.js`, and the background in `src/scripts/motion.js`.
 
 ## Projects
 
@@ -76,6 +76,6 @@ Phone number, home address, reference contacts, the NC II certificate number and
 
 ## The design
 
-The interface is adapted from another portfolio at its owner's request, recoloured and rewritten with this site's content. three.js draws the desk and Lenis smooths the scroll; both load only when they are used. With reduced motion turned on, the animation stops and everything stays readable. Without WebGL a drawn laptop takes the desk's place. Without JavaScript the page is still complete.
+The interface is adapted from another portfolio at its owner's request, recoloured and rewritten with this site's content. three.js draws a studio of the real project screens and Lenis smooths the scroll; both load only when they are used. With reduced motion turned on, the animation stops and everything stays readable. Without WebGL a drawn laptop takes the scene's place. Without JavaScript the page is still complete.
 
 Fonts: Chakra Petch, Red Hat Text and Red Hat Mono (SIL Open Font License). Tool logos: Simple Icons (CC0) and Devicon (MIT); logos belong to their owners.

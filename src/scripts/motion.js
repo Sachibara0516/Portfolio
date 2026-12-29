@@ -699,7 +699,7 @@
           const open = clamp((-r.top / total) * 1.15); /* lid opens while the stage is pinned */
           stage.style.setProperty('--p', sp.toFixed(4));
           laptop.style.setProperty('--open', Math.min(1, open * 2.6).toFixed(4));
-          /* the desk assembles as the section settles and comes apart as it leaves */
+          /* the scene flies in as the section settles and leaves with it */
           const arrive = (0.45 * vh - r.top) / (0.45 * vh + 0.14 * total),
             leave = 1 - (-r.top - total - 0.04 * vh) / (0.55 * vh);
           if (stageMoved) stageMoved(clamp(-r.top / total), clamp(Math.min(arrive, leave)));
@@ -731,7 +731,7 @@
     { passive: true },
   );
 
-  /* ---------- 3D desk: loads near the stage, follows the scroll, answers to drag and keys ---------- */
+  /* ---------- 3D studio: loads near the stage, follows the scroll, answers to drag and keys ---------- */
   (function desk() {
     const el = document.getElementById('desk'),
       roles = document.getElementById('stageRoles');
@@ -741,7 +741,7 @@
       act = 0,
       q = 0,
       built = 0,
-      ACTS = [0.3, 0.63, 0.95];
+      ACTS = [0.14, 0.63, 0.95];
     function setAct(i) {
       if (i === act) return;
       act = i;
@@ -778,11 +778,12 @@
       const probe = document.createElement('canvas');
       if (!probe.getContext('webgl2')) return;
       Promise.all([
-        import('./desk-scene.js'),
+        import('./studio-scene.js'),
         document.fonts ? Promise.all([document.fonts.load('600 20px "Chakra Petch"'), document.fonts.load('500 20px "Red Hat Mono"')]) : 0,
       ])
         .then(function (r) {
-          scene = r[0].createDesk(document.getElementById('deskCanvas'), {
+          scene = r[0].createStudio(document.getElementById('deskCanvas'), {
+            art: JSON.parse(el.dataset.art),
             reduced: reduced,
             phone: phone,
             light: root.getAttribute('data-theme') === 'light',

@@ -1,21 +1,35 @@
 ---
-import { profile } from '../data/profile';
-import { projects } from '../data/projects';
+import { getImage, Image } from 'astro:assets';
+import layout from '../assets/scene/carepath-layout.png';
+import wireframe from '../assets/scene/carepath-wireframe.png';
+import { shot } from '../data/projects';
 
 const roles = [
+  { name: 'UI/UX design', text: 'From wireframe to layout to a prototype people can click, as in CarePath, FinWell and Resolve.' },
   { name: 'IT support', text: 'Hardware, software and network problems, traced and documented, as in my Concentrix internship.' },
-  { name: 'UI/UX design', text: 'From wireframe to a prototype people can click, as in CarePath, FinWell and Resolve.' },
   { name: 'Advising & teaching', text: 'Listen first, then explain the next step, as at Pru Life UK, 51Talk and Sangson International.' },
 ];
+
+/* Real project screens for the 3D scene. They load only when the scene does. */
+const texture = async (src: ImageMetadata, width: number) => (await getImage({ src, width, format: 'webp', quality: 82 })).src;
+const art = {
+  wireframe: await texture(wireframe, 780),
+  layout: await texture(layout, 780),
+  carepath: await texture(shot('carepath', 'mobile'), 780),
+  finwell: await texture(shot('finwell', 'main'), 1280),
+  resolve: await texture(shot('resolve', 'main'), 1280),
+  pyrewall: await texture(shot('pyrewall', 'main'), 960),
+  studysync: await texture(shot('studysync', 'main'), 960),
+};
 ---
 <section class="stage" id="stage" aria-labelledby="stageTitle">
   <div class="stage-sticky">
-    <div class="desk" id="desk" tabindex="0" role="application" aria-label="Interactive 3D desk: a laptop with network hardware, design layers and a stack of books around it. Drag or use the arrow keys to look around."><canvas id="deskCanvas"></canvas></div>
+    <div class="desk" id="desk" data-art={JSON.stringify(art)} tabindex="0" role="application" aria-label="Interactive 3D design studio: the CarePath screen separated into wireframe, layout and finished design, with Meco’s other projects around it. Drag or use the arrow keys to look around."><canvas id="deskCanvas"></canvas></div>
     <div class="wrap stage-grid">
       <div class="stage-copy">
         <span class="eyebrow">How I work</span>
-        <h2 class="stage-title" id="stageTitle">From the cable <span class="serif">to the conversation.</span></h2>
-        <p>Support work shows me where people get stuck. Design is how I change the screen they were stuck on. Advising and teaching keep me honest about whether the answer made sense.</p>
+        <h2 class="stage-title" id="stageTitle">I design it, <span class="serif">fix it and explain it.</span></h2>
+        <p>Design is where I start. IT support shows me where people get stuck, and advising and teaching tell me whether the answer made sense.</p>
         <ol class="roles" id="stageRoles">
           {roles.map(({ name, text }, index) => <li><button type="button" data-act={index} aria-current={index === 0 ? 'true' : undefined}><b>0{index + 1}</b>{name}</button><p>{text}</p></li>)}
         </ol>
@@ -25,14 +39,8 @@ const roles = [
         <div class="lt-rig">
           <div class="lt-base"><div class="lt-keys"></div><div class="lt-pad"></div></div>
           <div class="lt-lid">
-            <div class="lt-back"><span>{profile.initials}</span></div>
-            <div class="lt-face"><div class="lt-screen">
-              <div class="lt-bar"><i></i><i></i><i></i><span>~/portfolio</span></div>
-              <div class="term-line" style="--i:0"><span class="k">meco@buendia</span><span class="d">~</span><span>ls ./projects</span></div>
-              {projects.map(({ slug, labels }, index) => <div class="term-line" style={`--i:${index + 1}`}><span class="n">{slug}</span><span class="s">{labels.join(' · ').toLowerCase()}</span></div>)}
-              <div class="term-line" style="--i:6"><span class="d">{projects.length} projects</span></div>
-              <div class="term-line" style="--i:7"><span class="k">meco@buendia</span><span class="d">~</span><span class="caret"></span></div>
-            </div></div>
+            <div class="lt-back"><span>MB</span></div>
+            <div class="lt-face"><div class="lt-screen"><Image src={shot('finwell', 'main')} width={960} alt="" loading="lazy" quality={74} /></div></div>
           </div>
         </div>
       </div>

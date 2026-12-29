@@ -22,7 +22,7 @@ const { hero } = profile;
         <span class="rotator" id="heroRotator" aria-hidden="true">{hero.does.map((item, index) => <span class:list={{ 'is-on': index === 0 }}>{item}</span>)}</span>
         <span class="sr-only">I {hero.does.slice(0, -1).join(', ')} and {hero.does.at(-1)}.</span>
       </p>
-      <p class="hero-copy hero-enter hero-enter-3">A <strong class="marker" id="heroMarker">Cum Laude BS Information Technology graduate</strong> working across <strong>IT support and UI/UX design</strong>. I’m also a licensed financial advisor and have taught English as a second language, so explaining complicated things plainly comes with the job.</p>
+      <p class="hero-copy hero-enter hero-enter-3">A <strong class="marker" id="heroMarker">Cum Laude BS Information Technology graduate</strong> working across <strong>UI/UX design and IT support</strong>. I’m also a licensed financial advisor and have taught English as a second language, so explaining complicated things plainly comes with the job.</p>
       <div class="hero-actions hero-enter hero-enter-4">
         <a class="btn primary magnetic" href="#work" data-cursor="dive in"><Roll text="Explore my work" /><span class="arrow" aria-hidden="true">↘</span></a>
         <a class="btn secondary magnetic" href="#contact" data-cursor="say hi"><Roll text="Contact me" /><span class="arrow" aria-hidden="true">↗</span></a>
@@ -33,10 +33,10 @@ const { hero } = profile;
       <div class="portrait-frame" id="portraitFrame">
         <Picture src={portrait} formats={['webp']} widths={[320, 480, 720, 960]} sizes="(max-width: 420px) 86vw, 400px" alt="Portrait of Meco E. Buendia" loading="eager" fetchpriority="high" quality={78} />
       </div>
-      <div class="portrait-badge" aria-hidden="true"><span class="badge-ic">✦</span><span><strong>Fix → Design → Explain</strong><small>One habit: make it clear</small></span></div>
+      <div class="portrait-badge" aria-hidden="true"><span class="badge-ic">✦</span><span><strong>Design → Fix → Explain</strong><small>One habit: make it clear</small></span></div>
       <div class="stickers" aria-hidden="true">
         <span class="sticker sticker-lime s1" data-cursor="drag" title="Drag me. Double-click to reset.">cum laude ✦</span>
-        <span class="sticker sticker-teal s2" data-cursor="drag" title="Drag me. Double-click to reset.">support → design</span>
+        <span class="sticker sticker-teal s2" data-cursor="drag" title="Drag me. Double-click to reset.">design → support</span>
         <span class="sticker sticker-outline s3" data-cursor="drag" title="Drag me. Double-click to reset.">nc ii certified</span>
       </div>
       <figcaption class="portrait-caption mono"><span>{profile.name}</span><span>BSIT · 2026</span></figcaption>

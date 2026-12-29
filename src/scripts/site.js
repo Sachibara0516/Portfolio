@@ -665,7 +665,9 @@
     });
     // The carousel re-orders its cards, so the browser cannot restore focus by itself.
     viewer.addEventListener('close', function () {
-      links[idx].focus({ preventScroll: true });
+      const now = document.activeElement;
+      /* the close event arrives late: leave focus alone if the visitor has already moved on */
+      if (!now || now === document.body || now.closest('[data-cert], #certViewer')) links[idx].focus({ preventScroll: true });
     });
     viewer.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') show(idx + 1);
