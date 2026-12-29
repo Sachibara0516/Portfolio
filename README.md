@@ -35,7 +35,7 @@ src/pages/        Home, project case studies, 404, sitemap and robots
 src/scripts/      site.js (theme, menu, filters, dialogs, guide, clock), motion.js (background, scroll, carousels), studio-scene.js (3D scene)
 src/lib/          Base-path helper
 src/styles/       Design tokens for the light and dark themes, base styles
-public/demos/     Five standalone interactive prototypes (plain HTML, CSS and JavaScript)
+public/demos/     Browser versions of PyreWall and StudySync (plain HTML, CSS and JavaScript)
 tests/            Playwright and axe tests
 tools/            Screenshot capture
 ```
@@ -46,22 +46,24 @@ The site is static. It has no backend, database, analytics or environment variab
 
 - **Text, dates, skills, certificates:** edit the matching file in `src/data/`.
 - **Email address:** `email` in `src/data/profile.ts`. It is blank, so the contact section points to GitHub only. Fill it in to show the email and copy buttons.
-- **A project:** edit `src/data/projects.ts`. If its prototype changes, run `npm run build && npm run capture`.
+- **A project:** edit `src/data/projects.ts`. If its interface changes, run `npm run build && npm run capture`. Capturing needs a connection, because CarePath, FinWell and Resolve are captured from their own sites.
 - **Portrait:** replace `src/assets/portrait.jpg` and update the photo credit in `src/components/Footer.astro`.
 - **Guide answers:** `src/data/answers.ts`. The guide matches keywords in the browser. It is not an AI and sends nothing.
 - **Colours:** the tokens at the top of `src/styles/global.css`, one set per theme. The 3D scene has its own copies in `src/scripts/studio-scene.js`, and the background in `src/scripts/motion.js`.
 
 ## Projects
 
-Each project has a case study at `/projects/<name>/` and a prototype at `/demos/<name>/`. The prototypes use sample data only. Search engines index the case studies, not the prototypes.
+Each project has a case study at `/projects/<name>/`. Every thumbnail shows the project's own interface with sample data.
 
-| Project | Source |
-| --- | --- |
-| PyreWall | [Desktop application](https://github.com/Sachibara/Pyrewall) in Python, PyQt6, SQLite and WinDivert |
-| StudySync | `public/demos/studysync` |
-| CarePath | [Sachibara0516/CarePath](https://github.com/Sachibara0516/CarePath) |
-| FinWell | [Sachibara0516/FinWell](https://github.com/Sachibara0516/FinWell) |
-| Resolve | [Sachibara0516/Resolve](https://github.com/Sachibara0516/Resolve) |
+| Project | Source | Opens | Screenshots |
+| --- | --- | --- | --- |
+| PyreWall | [Desktop application](https://github.com/Sachibara/Pyrewall) in Python, PyQt6, SQLite and WinDivert | `/demos/pyrewall/`, a separate browser version | Taken by hand from the desktop app |
+| StudySync | [Sachibara0516/StudySyncRemod](https://github.com/Sachibara0516/StudySyncRemod) | `/demos/studysync/`, the same interface with simulated sign-in | `npm run capture` |
+| CarePath | [Sachibara0516/CarePath](https://github.com/Sachibara0516/CarePath) | [Its own site](https://sachibara0516.github.io/CarePath/) | `npm run capture` |
+| FinWell | [Sachibara0516/FinWell](https://github.com/Sachibara0516/FinWell) | [Its own site](https://sachibara0516.github.io/FinWell/) | `npm run capture` |
+| Resolve | [Sachibara0516/Resolve](https://github.com/Sachibara0516/Resolve) | [Its own site](https://sachibara0516.github.io/Resolve/) | `npm run capture` |
+
+To retake the PyreWall images, run the app against an empty `PYREWALL_DB_DIR` filled with sample data, in a 1280 × 820 window at 200% scale. Never use a real database: it holds accounts and activity.
 
 ## Privacy
 

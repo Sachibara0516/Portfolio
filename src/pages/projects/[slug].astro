@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import CaseBody from '../../components/CaseBody.astro';
-import { projects, shot } from '../../data/projects';
+import { demo, projects, shot } from '../../data/projects';
 import { url } from '../../lib/url';
 
 export const getStaticPaths = () => projects.map((project, index) => ({
@@ -20,12 +20,12 @@ const { slug, name } = project;
       <p class="case-lead">{project.summary}</p>
       <div class="case-meta"><span class="pill">{project.category}</span>{project.labels.map((label) => <span class="pill pill-demo">{label}</span>)}</div>
       <div class="hero-actions">
-        <a class="btn primary" href={url(`/demos/${slug}/`)}>Explore demo ↗</a>
+        <a class="btn primary" {...demo(project).link}>{demo(project).text}</a>
         <a class="btn secondary" href={project.source.href} target="_blank" rel="noopener noreferrer">{project.source.label} ↗</a>
       </div>
     </header>
     <figure class="frame">
-      <div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">{Astro.site?.host}/demos/{slug}</span><span class="frame-note">Screenshot</span></div>
+      <div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">{demo(project).address}</span><span class="frame-note">Screenshot</span></div>
       <Picture src={shot(slug, 'main')} formats={['webp']} widths={[480, 800, 1200, 1800, 2560]} sizes="(max-width: 1300px) 94vw, 1220px" alt={project.alt.main} loading="eager" fetchpriority="high" quality={74} />
     </figure>
     <h2 class="sr-only">About the project</h2>

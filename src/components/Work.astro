@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
-import { fields, projects, shot, type Field } from '../data/projects';
+import { demo, fields, projects, shot, type Field } from '../data/projects';
 import { url } from '../lib/url';
 
 const two = (value: number) => String(value).padStart(2, '0');
@@ -17,10 +17,10 @@ const pill = (label: string) => (label === 'Desktop app' ? 'pill pill-desktop' :
     <span class="filter-count mono" id="projectCount" role="status" aria-live="polite">{projects.length} projects</span>
   </div>
   <div class="projects" id="workTrack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projects. Use the left and right arrow keys to browse">
-    {projects.map(({ slug, name, category, field, labels, summary, builtWith, source, alt }, index) => (
+    {projects.map((project, index) => ({ ...project, index, demo: demo(project) })).map(({ slug, name, category, field, labels, summary, builtWith, source, alt, window, index, demo: { link, text, address } }) => (
       <article class:list={['project tilt spot reveal', { featured: index === 0 }]} data-categories={field} aria-labelledby={`p-${slug}`}>
         <div class="frame">
-          <div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><Icon name="lock" />{Astro.site?.host}/demos/{slug}</span><span class="frame-note">Screenshot</span></div>
+          <div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">{!window && <Icon name="lock" />}{address}</span><span class="frame-note">Screenshot</span></div>
           <div class="visual shot-visual"><Picture src={shot(slug, 'main')} formats={['webp']} widths={[400, 640, 960]} sizes="(max-width: 700px) 86vw, 460px" alt={alt.main} quality={74} /></div>
         </div>
         <div class="project-content">
@@ -31,7 +31,7 @@ const pill = (label: string) => (label === 'Desktop app' ? 'pill pill-desktop' :
           <div class="project-actions">
             <a class="case-study-btn" href={url(`/projects/${slug}/`)} data-case={slug} aria-label={`Case study: ${name}`}>Case study <span aria-hidden="true">→</span></a>
             <div class="project-links">
-              <a href={url(`/demos/${slug}/`)} aria-label={`Explore demo: ${name}`}>Explore demo ↗</a>
+              <a {...link}>{text}</a>
               <a href={source.href} target="_blank" rel="noopener noreferrer" aria-label={`Source: ${name} (opens in a new tab)`}>Source ↗</a>
             </div>
           </div>

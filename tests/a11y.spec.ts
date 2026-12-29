@@ -54,19 +54,8 @@ const signIn = async (page: Page) => {
 };
 const studyPage = (name: string) => async (page: Page) => { await signIn(page); await page.locator(`[data-page="${name}"]`).click(); };
 const start = async () => {};
-const care = ['[data-care="General consultation"]', '#nextStep'];
 const views: Record<string, Record<string, (page: Page) => Promise<void>>> = {
   'demos/pyrewall/': { start, traffic: click('[data-pyre-view="Live traffic"]'), events: click('[data-pyre-view="Security events"]') },
-  'demos/carepath/': {
-    start,
-    times: click(...care, '[data-time="10:15 AM"]'),
-    review: click(...care, '[data-time="10:15 AM"]', '#nextStep'),
-    confirmed: click(...care, '[data-time="10:15 AM"]', '#nextStep', '#nextStep'),
-    'high contrast': click('#contrastToggle', ...care, '[data-time="10:15 AM"]'),
-    'large text': click('#textToggle'),
-  },
-  'demos/finwell/': { start, plan: click('[data-fin-view="Monthly plan"]'), goals: click('[data-fin-view="Goals"]') },
-  'demos/resolve/': { start, mine: click('[data-filter="mine"]'), 'new ticket': click('#openTicketDialog'), 'ticket detail': click('.ticket-card') },
   'demos/studysync/': {
     start,
     login: click('#student-btn'),
