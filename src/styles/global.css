@@ -5015,3 +5015,14 @@ html[data-theme='light'] .sticker-teal {
     grid-template-columns: 1fr;
   }
 }
+/* The shade behind the stage copy fades out at both ends, so the section has no visible edge. */
+.stage.is-3d .stage-sticky::before {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+}
+@media (max-width: 1040px) {
+  .stage.is-3d .stage-sticky::before {
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%);
+    mask-image: linear-gradient(180deg, transparent, #000 12%);
+  }
+}

@@ -699,7 +699,10 @@
           const open = clamp((-r.top / total) * 1.15); /* lid opens while the stage is pinned */
           stage.style.setProperty('--p', sp.toFixed(4));
           laptop.style.setProperty('--open', Math.min(1, open * 2.6).toFixed(4));
-          if (stageMoved) stageMoved(clamp(-r.top / total));
+          /* the desk assembles as the section settles and comes apart as it leaves */
+          const arrive = (0.45 * vh - r.top) / (0.45 * vh + 0.14 * total),
+            leave = 1 - (-r.top - total - 0.04 * vh) / (0.55 * vh);
+          if (stageMoved) stageMoved(clamp(-r.top / total), clamp(Math.min(arrive, leave)));
         }
       }
     }
@@ -737,6 +740,7 @@
       scene = null,
       act = 0,
       q = 0,
+      built = 0,
       ACTS = [0.3, 0.63, 0.95];
     function setAct(i) {
       if (i === act) return;
@@ -747,10 +751,14 @@
       });
       if (scene) scene.act(i);
     }
-    stageMoved = function (v) {
+    stageMoved = function (v, b) {
       q = v;
+      built = b;
       setAct(v < 0.47 ? 0 : v < 0.78 ? 1 : 2);
-      if (scene) scene.progress(v);
+      if (scene) {
+        scene.progress(v);
+        scene.build(b);
+      }
     };
     buttons.forEach(function (b, i) {
       b.addEventListener('click', function () {
@@ -785,6 +793,7 @@
           });
           scene.act(act);
           scene.progress(reduced ? ACTS[0] : q);
+          scene.build(built);
           stage.classList.add('is-3d');
           scene.resize();
           new ResizeObserver(function () {

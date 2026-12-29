@@ -302,6 +302,43 @@ function screenExplain(g, w, h, t) {
 const SCREENS = [screenNetwork, screenDesign, screenExplain];
 
 /* ---------- scene ---------- */
+/* ---------- assembly: the scene arrives and leaves as blocks that spread out from the laptop ---------- */
+function assemble(scene) {
+  const uniforms = { uBuild: { value: 0 }, uEdge: { value: new T.Color(PEACH) }, uEdgeAlt: { value: new T.Color(ROSE) } };
+  const patch = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vBuild;').replace(
+      '#include <project_vertex>',
+      `#include <project_vertex>
+      vec4 buildAt = vec4(transformed, 1.0);
+      #ifdef USE_INSTANCING
+        buildAt = instanceMatrix * buildAt;
+      #endif
+      vBuild = (modelMatrix * buildAt).xyz;`,
+    );
+    /* each block has its own moment: nearer the laptop is earlier, with a little chance mixed in */
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vBuild;\nuniform float uBuild;\nuniform vec3 uEdge;\nuniform vec3 uEdgeAlt;')
+      .replace(
+        '#include <clipping_planes_fragment>',
+        `#include <clipping_planes_fragment>
+        vec3 cell = floor(vBuild * 2.6 + vec3(0.0, 0.37, 0.0));
+        float chance = fract(sin(dot(cell, vec3(12.99, 78.23, 37.72))) * 43758.55);
+        float age = uBuild * 1.16 - min(length(vBuild.xz) / 6.5, 1.0) * 0.72 - chance * 0.28;
+        if (age < 0.0) discard;`,
+      )
+      .replace(
+        '#include <opaque_fragment>',
+        `#include <opaque_fragment>
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, chance > 0.4 ? uEdgeAlt : uEdge, (1.0 - smoothstep(0.0, 0.14, age)) * 0.85);`,
+      );
+  };
+  scene.traverse((o) => {
+    if (o.material) o.material.onBeforeCompile = patch;
+  });
+  return uniforms;
+}
+
 export function createDesk(canvas, { reduced = false, phone = false, light = false, onLost } = {}) {
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: !phone, powerPreference: 'high-performance' });
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -500,7 +537,7 @@ export function createDesk(canvas, { reduced = false, phone = false, light = fal
     ]),
   ];
   const wires = ['#be4166', '#b35f2e', '#be4166'];
-  cables.forEach((c, i) => add(world, new T.TubeGeometry(c, 60, 0.032, 10), std({ color: wires[i], roughness: 0.5 })));
+  const tubes = cables.map((c, i) => add(world, new T.TubeGeometry(c, 60, 0.032, 10), std({ color: wires[i], roughness: 0.5 })));
   const packets = [];
   cables.forEach((c) => {
     for (let k = 0; k < 3; k++) {
@@ -601,6 +638,7 @@ export function createDesk(canvas, { reduced = false, phone = false, light = fal
   };
   const ask = bubble('Why?', '#fbf4ef', '#8e1f47', 90),
     answer = bubble('Aa', '#8e1f47', '#ffffff', 330);
+  const blocks = assemble(scene);
 
   function setTheme(isLight) {
     light = isLight;
@@ -612,12 +650,14 @@ export function createDesk(canvas, { reduced = false, phone = false, light = fal
     fill.intensity = light ? 1.5 : 0.7;
     sun.intensity = light ? 2.8 : 2.4;
     dark.color.set(light ? '#544247' : '#2b1f23');
+    blocks.uEdge.value.set(light ? '#e6a173' : PEACH);
+    blocks.uEdgeAlt.value.set(light ? '#d9688b' : ROSE);
     waves.forEach((w) => w.material.color.set(light ? '#a04a2c' : PEACH));
     request();
   }
 
   /* ---------- motion ---------- */
-  const st = { q: 0, tq: 0, px: 0, py: 0, tpx: 0, tpy: 0, yaw: 0, pitch: 0, vy: 0, vp: 0, drag: null, idle: 0, act: 0, shown: 0, slide: 1, from: 0 };
+  const st = { q: 0, tq: 0, b: reduced ? 1 : 0, tb: reduced ? 1 : 0, px: 0, py: 0, tpx: 0, tpy: 0, yaw: 0, pitch: 0, vy: 0, vp: 0, drag: null, idle: 0, act: 0, shown: 0, slide: 1, from: 0 };
   const weight = [0, 0, 0],
     look = new T.Vector3();
   let raf = 0,
@@ -642,6 +682,9 @@ export function createDesk(canvas, { reduced = false, phone = false, light = fal
     camera.updateProjectionMatrix();
     request();
   }
+  const nextScreen = document.createElement('canvas');
+  nextScreen.width = screen.w;
+  nextScreen.height = screen.h;
   function paintScreen(t) {
     const { g, w, h, tex } = screen,
       bg = g.createLinearGradient(0, 0, w, h);
@@ -649,18 +692,31 @@ export function createDesk(canvas, { reduced = false, phone = false, light = fal
     bg.addColorStop(1, '#110a0c');
     g.fillStyle = bg;
     g.fillRect(0, 0, w, h);
-    const e = smooth(st.slide),
-      dir = st.shown >= st.from ? 1 : -1;
-    if (e < 1) {
-      g.save();
-      g.translate(-dir * e * w, 0);
+    if (st.slide >= 1) SCREENS[st.shown](g, w, h, t);
+    else {
+      /* the next screen takes over block by block, in a diagonal wave */
       SCREENS[st.from](g, w, h, t);
-      g.restore();
+      const n = nextScreen.getContext('2d'),
+        size = 50;
+      n.fillStyle = bg;
+      n.fillRect(0, 0, w, h);
+      SCREENS[st.shown](n, w, h, t);
+      for (let y = 0; y < h; y += size)
+        for (let x = 0; x < w; x += size) {
+          const chance = Math.abs(Math.sin(x * 12.99 + y * 78.23) * 43758.55) % 1,
+            k = clamp((st.slide * 1.3 - ((x + y) / (w + h)) * 0.75 - chance * 0.25) / 0.3);
+          if (!k) continue;
+          const s = size * smooth(k),
+            o = (size - s) / 2;
+          g.drawImage(nextScreen, x + o, y + o, s, s, x + o, y + o, s, s);
+          if (k < 1) {
+            g.globalAlpha = 1 - k;
+            g.fillStyle = PEACH;
+            g.fillRect(x + o, y + o, s, s);
+            g.globalAlpha = 1;
+          }
+        }
     }
-    g.save();
-    g.translate(dir * (1 - e) * w, 0);
-    SCREENS[st.shown](g, w, h, t);
-    g.restore();
     tex.needsUpdate = true;
   }
   function frame(now) {
@@ -680,6 +736,10 @@ export function createDesk(canvas, { reduced = false, phone = false, light = fal
     }
     const k = reduced ? 1e3 : 5;
     st.q = damp(st.q, st.tq, k, dt);
+    st.b = Math.abs(st.tb - st.b) < 0.002 ? st.tb : damp(st.b, st.tb, reduced ? 1e3 : 7, dt);
+    blocks.uBuild.value = st.b;
+    /* objects come down onto the desk one after another */
+    const lift = (from) => (1 - smooth((st.b - from) / 0.45)) * 1.5;
     st.px = damp(st.px, st.tpx, 4, dt);
     st.py = damp(st.py, st.tpy, 4, dt);
     if (!st.drag) {
@@ -708,7 +768,7 @@ export function createDesk(canvas, { reduced = false, phone = false, light = fal
     const open = c.lid;
     hinge.rotation.x = -open * 1.92;
     laptop.rotation.y = sway * (Math.sin(t * 0.5) * 0.02 - st.px * 0.06) + mix(-0.32, 0, open);
-    laptop.position.y = sway * smooth(open) * (0.05 + Math.sin(t * 1.1) * 0.025);
+    laptop.position.y = sway * smooth(open) * (0.05 + Math.sin(t * 1.1) * 0.025) + lift(0) * 0.5;
     const lit = clamp((open - 0.25) * 1.6);
     screenMat.color.setScalar(0.04 + lit * 0.96);
     screenLight.intensity = lit * (light ? 2 : 5);
@@ -731,11 +791,16 @@ export function createDesk(canvas, { reduced = false, phone = false, light = fal
     waves.forEach((w, i) => {
       w.material.opacity = reduced ? 0.7 : clamp(Math.sin(t * 2.6 - i * 0.9) * 0.8) * (0.35 + weight[0] * 0.65);
     });
-    packets.forEach((p) => p.m.position.copy(p.c.getPointAt((t * 0.22 + p.o) % 1)));
+    tubes.forEach((m, i) => m.geometry.setDrawRange(0, Math.floor(60 * smooth((st.b - 0.4 - i * 0.08) / 0.42)) * 60));
+    packets.forEach((p) => {
+      p.m.visible = st.b > 0.97;
+      p.m.position.copy(p.c.getPointAt((t * 0.22 + p.o) % 1));
+    });
+    net.position.y = lift(0.3);
     stack.scale.setScalar(mix(0.6, 1, weight[1]));
-    stack.position.set(mix(-2.45, -3.05, weight[1]), 0, mix(-1.25, -0.45, weight[1]));
+    stack.position.set(mix(-2.45, -3.05, weight[1]), lift(0.38), mix(-1.25, -0.45, weight[1]));
     talk.scale.setScalar(mix(0.62, 1, weight[2]));
-    talk.position.set(mix(3.35, 2.8, weight[2]), 0, mix(1.3, 1.55, weight[2]));
+    talk.position.set(mix(3.35, 2.8, weight[2]), lift(0.5), mix(1.3, 1.55, weight[2]));
     net.scale.setScalar(mix(0.9, 1.08, weight[0]));
     layers.forEach((l, i) => {
       l.position.y = 0.34 + i * mix(0.19, 0.62, weight[1]) + sway * Math.sin(t * 1.2 + i) * 0.03;
@@ -770,6 +835,10 @@ export function createDesk(canvas, { reduced = false, phone = false, light = fal
     progress(q) {
       st.tq = clamp(q);
       if (reduced) request();
+    },
+    /* 0 = nothing there, 1 = fully assembled */
+    build(b) {
+      if (!reduced) st.tb = clamp(b);
     },
     act(i) {
       st.act = i;

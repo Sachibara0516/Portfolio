@@ -128,6 +128,8 @@ test('the whole page runs under the production security headers, animation inclu
   await page.goto('./');
   for (const id of ['stage', 'work', 'skills', 'credentials', 'contact']) {
     await page.evaluate((target) => document.getElementById(target)!.scrollIntoView({ behavior: 'instant' }), id);
+    // The desk's shaders compile here, so a broken one is caught as a console error.
+    if (id === 'stage') await expect(page.locator('#stage')).toHaveClass(/is-3d/, { timeout: 15000 });
     await page.waitForTimeout(500);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), id).toBe(0);
   }
