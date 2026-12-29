@@ -7,6 +7,7 @@
   <meta name="description" content="Interactive FinWell prototype by Meco E. Buendia. All data shown is sample data." />
   <meta name="theme-color" content="#10262d" />
   <title>FinWell demo | Meco E. Buendia</title>
+  <script src="../embed.js"></script>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../demo.css" />
   <link rel="stylesheet" href="app.css" />
@@ -20,7 +21,7 @@
     <h1>FinWell prototype</h1>
     <p>Sample data only</p>
   </header>
-  <main id="prototype" tabindex="-1">
+  <main aria-label="FinWell prototype" id="prototype" tabindex="-1">
 <section class="prototype-stage" aria-label="Interactive FinWell financial wellness dashboard"><div class="fin-app">
       <aside class="fin-side"><div class="fin-logo">fin<span>well</span></div><small>My money</small><nav class="fin-nav" aria-label="FinWell sections"><button class="active" type="button" data-fin-view="Overview"><i>⌂</i><span>Overview</span></button><button type="button" data-fin-view="Monthly plan"><i>≋</i><span>Monthly plan</span></button><button type="button" data-fin-view="Goals"><i>◎</i><span>Goals</span></button></nav></aside>
       <div class="fin-main"><header class="fin-top"><div><p>Financial wellness · <span id="finView">Overview</span></p><h2>Your money, with a plan.</h2></div><div class="fin-actions"><button class="privacy-button" type="button" id="privacyToggle" aria-pressed="false">◉ Hide values</button><span class="month-label">September 2026</span></div></header>

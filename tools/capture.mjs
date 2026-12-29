@@ -43,10 +43,7 @@ await Promise.all(Object.entries(details).map(async ([slug, detail]) => {
 
 const social = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light', reducedMotion: 'reduce' });
 await social.goto('http://localhost:4331/', { waitUntil: 'networkidle' });
-await social.addStyleTag({ content: `.site-header,.hero .actions,.skip{display:none!important}
-  .hero{height:630px!important;min-height:0!important}.hero .big{top:90px!important}.hero picture{height:560px!important}` });
-await social.evaluate(() => { document.querySelector('.hero .copy').style.visibility = 'hidden'; window.dispatchEvent(new Event('scroll')); });
-await social.waitForTimeout(2500);
+await social.addStyleTag({ content: '.site-header,.skip,.links{display:none!important}#work h1{padding:26px 32px!important}.strips{height:550px!important;min-height:0!important}' });
 await social.screenshot({ path: publicFile('og.png') });
 
 const icon = await browser.newPage({ viewport: { width: 180, height: 180 } });

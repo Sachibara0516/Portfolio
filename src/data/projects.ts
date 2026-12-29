@@ -6,6 +6,8 @@ export interface Project {
   slug: ProjectSlug;
   name: string;
   category: string;
+  /** Headline in the home page strips. */
+  line: string;
   summary: string;
   purpose: string;
   solution: string;
@@ -14,7 +16,7 @@ export interface Project {
   status: string;
   builtWith: string[];
   source: { label: string; href: string };
-  /** Background and text colours, sampled from the project's own interface. */
+  /** The project's colour block: background, text, quieter text. */
   colors: { ground: string; ink: string; soft: string };
   alt: { main: string; detail: string };
 }
@@ -33,6 +35,7 @@ export const projects: Project[] = [
     slug: 'pyrewall',
     name: 'PyreWall',
     category: 'Cybersecurity and network technology',
+    line: 'PyreWall makes a firewall readable.',
     summary: 'A Python-based next generation firewall, with a dashboard that puts traffic, security events and rules in one readable view.',
     purpose: 'Firewall software is dense by nature. Traffic, alerts and rules compete for attention, and the event that matters can be hard to pick out.',
     solution: 'The dashboard answers questions in order: is the network healthy, what has changed, and what needs action. Detail stays one step away until someone asks for it.',
@@ -50,13 +53,14 @@ export const projects: Project[] = [
     status: 'Working desktop application, with an interactive web prototype of the dashboard',
     builtWith: ['Python', 'PyQt6', 'SQLite', 'WinDivert'],
     source: { label: 'Desktop application source', href: 'https://github.com/Sachibara/Pyrewall' },
-    colors: { ground: '#14231b', ink: '#eef5ec', soft: '#b4c6b8' },
+    colors: { ground: '#14231b', ink: '#c8f560', soft: '#b4c6b8' },
     alt: { main: 'PyreWall dashboard showing network metrics, a traffic chart, a protection score and security events', detail: 'PyreWall security events table with severity labels and rule switches' },
   },
   {
     slug: 'studysync',
     name: 'StudySync',
     category: 'Education technology and learning management',
+    line: 'StudySync puts coursework in one place.',
     summary: 'An academic workspace that brings tasks, calendars, group work and progress together for students and professors.',
     purpose: 'Coursework tends to be scattered: deadlines in one place, group files in another, announcements somewhere else. Students spend time looking for work before they can start it.',
     solution: 'StudySync opens on a single dashboard with today’s tasks, the calendar, recent scores and class announcements. Subjects, progress and groups each have their own page behind it.',
@@ -74,13 +78,14 @@ export const projects: Project[] = [
     status: 'Interactive web prototype. Sign-in is simulated and data stays in your browser.',
     builtWith: web,
     source: { label: 'Prototype source', href: 'https://github.com/Sachibara0516/Portfolio/tree/main/public/demos/studysync' },
-    colors: { ground: '#dbe5fb', ink: '#17233f', soft: '#3f4f74' },
+    colors: { ground: '#3b34c4', ink: '#ffffff', soft: '#dcdaff' },
     alt: { main: 'StudySync student dashboard with a calendar, weekly scores, today’s tasks and announcements', detail: 'StudySync calendar page with a to-do list beside the month view' },
   },
   {
     slug: 'carepath',
     name: 'CarePath',
     category: 'Healthcare UI/UX',
+    line: 'CarePath books a clinic visit, calmly.',
     summary: 'An accessible appointment booking concept with clear choices, visible costs and one decision at a time.',
     purpose: 'Booking care can be stressful before a page even loads. Jargon, hidden costs and long forms make it harder, most of all for people who are unwell or use assistive technology.',
     solution: 'Three short steps: choose the kind of help, pick a time, review everything. The cost appears before confirmation, and nothing is booked until the last step.',
@@ -98,13 +103,14 @@ export const projects: Project[] = [
     status: 'Original design concept. No clinic, patient record or medical system is connected.',
     builtWith: web,
     source: { label: 'CarePath repository', href: 'https://github.com/Sachibara0516/CarePath' },
-    colors: { ground: '#cfe8e0', ink: '#12352e', soft: '#2f574e' },
+    colors: { ground: '#bfe5d8', ink: '#123c36', soft: '#2a574e' },
     alt: { main: 'CarePath booking screen asking what kind of help is needed, with four options', detail: 'CarePath time selection step with the cost estimate and available times' },
   },
   {
     slug: 'finwell',
     name: 'FinWell',
     category: 'Financial technology UI/UX',
+    line: 'FinWell makes a month’s money clear.',
     summary: 'A financial wellness dashboard concept that makes goals, progress and a monthly plan easier to understand.',
     purpose: 'Financial screens often assume the vocabulary they should be explaining. People leave without knowing what they have, what is planned, or what they could change.',
     solution: 'FinWell puts the answer first, in everyday words: what is available, how the month is divided, and how far along the goal is. Sliders let people test a change and see its effect.',
@@ -122,13 +128,14 @@ export const projects: Project[] = [
     status: 'Original design concept with sample figures. It is not a financial product and gives no advice.',
     builtWith: web,
     source: { label: 'FinWell repository', href: 'https://github.com/Sachibara0516/FinWell' },
-    colors: { ground: '#1b353d', ink: '#f8efdc', soft: '#bccaca' },
+    colors: { ground: '#e9a63a', ink: '#2b1a05', soft: '#4a2f08' },
     alt: { main: 'FinWell overview with available money, a monthly plan and an emergency fund goal', detail: 'FinWell goals view with goal progress and the what-if planner' },
   },
   {
     slug: 'resolve',
     name: 'Resolve',
     category: 'IT service management UI/UX',
+    line: 'Resolve shows who is fixing what.',
     summary: 'A service desk workspace concept that keeps ticket intake, status and ownership visible from report to resolution.',
     purpose: 'Support work breaks down when details are missing, nobody is sure who owns a ticket, or its status lives in someone’s memory.',
     solution: 'Resolve puts every ticket on one board with its device, priority and owner. Intake asks only for details that help someone diagnose the problem.',
@@ -146,7 +153,7 @@ export const projects: Project[] = [
     status: 'Original design concept with sample tickets.',
     builtWith: web,
     source: { label: 'Resolve repository', href: 'https://github.com/Sachibara0516/Resolve' },
-    colors: { ground: '#22386b', ink: '#f2f5fd', soft: '#c0cdeb' },
+    colors: { ground: '#f0b7bf', ink: '#5d1733', soft: '#6f2743' },
     alt: { main: 'Resolve service desk board with new, in progress and resolved tickets', detail: 'Resolve form for creating a support ticket' },
   },
 ];

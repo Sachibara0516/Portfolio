@@ -22,6 +22,10 @@ button, a, input, select, textarea { font: inherit; }
 .demo-bar a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: .25em; }
 
 .prototype-stage { position: relative; min-height: calc(100svh - 64px); }
+/* Shown inside a home page strip, which has its own title and close button. */
+html.embedded { font-size: 18px; }
+.embedded .demo-bar { display: none; }
+.embedded .prototype-stage { min-height: 100svh; }
 .app-toast { position: fixed; z-index: 300; right: 1rem; bottom: 1rem; max-width: min(330px, calc(100% - 2rem)); padding: .6rem .8rem; color: #141512; background: var(--case-accent); border-radius: .4rem; box-shadow: 0 10px 30px rgba(0,0,0,.3); font-size: .7rem; font-weight: 700; opacity: 0; visibility: hidden; transform: translateY(12px); transition: .2s ease; }
 .app-toast.show { opacity: 1; visibility: visible; transform: none; }
 .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }

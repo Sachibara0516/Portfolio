@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { demos, pages } from './pages';
+import { demos, pages, slugs } from './pages';
 
 const violations = async (page: Page) => {
   const { violations: found } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
@@ -18,6 +18,22 @@ for (const colorScheme of ['light', 'dark'] as const) {
       });
     }
   }
+}
+
+for (const width of [390, 1440]) {
+  test(`open strips and running demos have no axe violations, ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('./');
+    for (const slug of slugs) {
+      const strip = page.locator(`[data-strip="${slug}"]`);
+      await strip.locator('h2 button').click();
+      expect(await violations(page), slug).toEqual([]);
+      await strip.getByRole('link', { name: 'Use it right here' }).click();
+      await expect(strip.frameLocator('iframe').locator('main')).toBeVisible();
+      expect(await violations(page), `${slug} running`).toEqual([]);
+    }
+  });
 }
 
 // Each prototype is checked in every view a visitor can reach, not only the first one.

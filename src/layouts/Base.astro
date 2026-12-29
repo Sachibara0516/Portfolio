@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
-import rufina from '@fontsource/rufina/files/rufina-latin-400-normal.woff2?url';
-import instrument from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import familjen from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { profile } from '../data/profile';
@@ -37,11 +36,10 @@ const image = new URL('/og.png', Astro.site).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={profile.headline} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#481328" />
+    <meta name="theme-color" content="#5d1733" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
-    <link rel="preload" href={rufina} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={instrument} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={familjen} as="font" type="font/woff2" crossorigin />
     <script is:inline src={url('/theme.js')}></script>
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>

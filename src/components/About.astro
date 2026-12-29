@@ -1,104 +1,27 @@
 ---
-import Flower from './Flower.astro';
-import { disciplines } from '../data/disciplines';
-import { projectBySlug } from '../data/projects';
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
 import { profile } from '../data/profile';
-import { url } from '../lib/url';
-
-const threads = disciplines.flatMap((a, i) => disciplines.slice(i + 1).map((b, j) => {
-  // A slight bow keeps crossing threads apart.
-  const [mx, my] = [(a.at[0] + b.at[0]) / 2, (a.at[1] + b.at[1]) / 2];
-  const bow = (i + j) % 2 === 0 ? 0.08 : -0.08;
-  const control = [mx - (b.at[1] - a.at[1]) * bow, my + (b.at[0] - a.at[0]) * bow];
-  return { ends: `${a.id} ${b.id}`, d: `M${a.at.join(' ')}Q${control.join(' ')} ${b.at.join(' ')}` };
-}));
 ---
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="wrap">
-    <div class="story">
-      <h2 id="about-title">The work changes. The job is always to make sense of something for someone.</h2>
-      <div class="prose">{profile.about.map((text) => <p>{text}</p>)}</div>
-    </div>
-
-    <div class="map" data-map>
-      <div class="canvas">
-        <svg viewBox="0 0 600 520" aria-hidden="true">
-          {threads.map(({ ends, d }) => <path class="thread" data-ends={ends} d={d} />)}
-          {disciplines.map(({ id, at }, i) => <g class="node" data-node={id}><circle cx={at[0]} cy={at[1]} r="50" class="hoop" /><Flower x={at[0]} y={at[1]} size={38} petals={5 + (i % 3)} turn={i * 17} /></g>)}
-        </svg>
-        <ul class="picker">
-          {disciplines.map(({ id, name, at }) => (
-            <li style={`left:${(at[0] / 600) * 100}%;top:${(at[1] / 520) * 100}%`}>
-              <button type="button" data-pick={id} aria-pressed="false" aria-controls={`about-${id}`}><span>{name}</span></button>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="panels">
-        <h3>How the five connect</h3>
-        <p class="hint">Choose a flower to follow its threads.</p>
-        <div aria-live="polite">
-          {disciplines.map((item) => {
-            const project = projectBySlug(item.project);
-            return (
-              <div class="panel" id={`about-${item.id}`} data-panel={item.id}>
-                <h4>{item.name}</h4>
-                <p>{item.practice}</p>
-                <p>{item.carries}</p>
-                <a class="text-link" href={url(`/projects/${project.slug}/`)}>Related project: {project.name}</a>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+<section id="about" aria-labelledby="about-title">
+  <div class="photo"><Picture src={portrait} formats={['webp']} widths={[480, 800, 1200, 1500]} sizes="(max-width: 860px) 100vw, 42vw" alt="Meco Buendia, smiling, in a champagne lace top and pearl necklace" quality={76} /></div>
+  <div class="text">
+    <h2 id="about-title">{profile.aboutTitle}</h2>
+    <div class="prose">
+      <p>{profile.intro}</p>
+      {profile.about.map((text) => <p>{text}</p>)}
     </div>
   </div>
 </section>
-
-<script>
-  const map = document.querySelector<HTMLElement>('[data-map]')!;
-  const all = (selector: string) => [...map.querySelectorAll<HTMLElement | SVGElement>(selector)];
-  const pick = (id: string) => {
-    all('[data-pick]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.pick === id)));
-    all('[data-panel]').forEach((panel) => { (panel as HTMLElement).hidden = panel.dataset.panel !== id; });
-    all('[data-node]').forEach((node) => node.classList.toggle('on', node.dataset.node === id));
-    all('[data-ends]').forEach((thread) => thread.classList.toggle('on', thread.dataset.ends!.split(' ').includes(id)));
-  };
-  map.classList.add('ready');
-  all('[data-pick]').forEach((button) => button.addEventListener('click', () => pick(button.dataset.pick!)));
-  pick('design');
-</script>
-
 <style>
-  section { background: var(--ground-tint); }
-  .story { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 2rem clamp(2rem, 6vw, 6rem); }
-  .story h2 { max-width: 15ch; font-size: var(--step-4); line-height: 1.05; }
-  .prose { display: grid; gap: 1.2rem; font-size: var(--step-1); line-height: 1.6; }
-  .map { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(4rem, 7vw, 6rem); }
-  .canvas { position: relative; container-type: inline-size; }
-  .thread { fill: none; stroke: var(--stitch); stroke-width: 1.6; stroke-dasharray: 7 5; stroke-linecap: round; opacity: 0.45; transition: opacity 0.35s, stroke-width 0.35s, stroke 0.35s; }
-  .thread.on { stroke: var(--accent); stroke-width: 3; opacity: 1; }
-  .hoop { fill: var(--ground-tint); }
-  .node { --petal: var(--stitch); --petal-inner: var(--rose); --pearl: var(--surface); }
-  .node :global(.flower) { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1); }
-  .node.on { --petal: var(--accent); --petal-inner: var(--rose); }
-  .node.on :global(.flower) { transform: scale(1.25) rotate(36deg); }
-  /* Each target starts at the top of its flower and ends below its label. */
-  .picker li { position: absolute; transform: translate(-50%, -9cqw); }
-  .picker button { display: block; width: 9.5rem; padding: 17.5cqw 0 0.3rem; border: 0; background: none; font-weight: 600; line-height: 1.2; }
-  .picker span { display: inline-block; padding: 0.1rem 0.4rem; background: var(--ground-tint); }
-  .picker button[aria-pressed='true'] span { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
-  .hint { margin-top: 0.5rem; color: var(--ink-soft); }
-  .map:not(.ready) .hint { display: none; }
-  .panel { margin-top: 1.75rem; }
-  .panel p + p { margin-top: 0.8rem; }
-  h4 { margin: 0 0 0.6rem; font-size: var(--step-1); }
-  .ready .panels { min-height: 24rem; }
-  @media (max-width: 860px) {
-    .story, .map { grid-template-columns: minmax(0, 1fr); }
-    .map { gap: 1rem; }
-    .canvas { margin: 0 -0.75rem 3rem; }
-    .picker button { width: 6.6rem; font-size: 0.85rem; }
-    .ready .panels { min-height: 26rem; }
-  }
+  section { --focus: var(--rose); display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); background: var(--wine); color: var(--on-wine); }
+  .photo { position: relative; overflow: hidden; min-height: 100%; }
+  /* Scaled from the top so the studio mark falls outside the frame; the footer credits the photographer. */
+  .photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(1.1); transform-origin: 50% 0; }
+  .text { display: flex; flex-direction: column; justify-content: space-between; gap: 3.5rem; min-height: min(100svh, 62rem); padding: clamp(3rem, 5vw, 5rem) var(--gutter) clamp(3rem, 5vw, 5rem) clamp(2rem, 5vw, 5rem); }
+  h2 { font-size: var(--step-4); line-height: 0.98; }
+  .prose { columns: 2; column-gap: 2.75rem; line-height: 1.5; }
+  .prose p { break-inside: avoid; margin-bottom: 1.1rem; }
+  @media (max-width: 1150px) { .prose { columns: 1; } }
+  @media (max-width: 860px) { section { grid-template-columns: minmax(0, 1fr); } .photo { min-height: 0; aspect-ratio: 1 / 1.1; } .text { min-height: 0; gap: 2rem; padding-inline: var(--gutter); } }
 </style>

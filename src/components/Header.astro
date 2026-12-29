@@ -6,18 +6,13 @@ interface Props { home: boolean }
 const { home } = Astro.props;
 const link = (id: string) => (home ? `#${id}` : url(`/#${id}`));
 ---
-<header class:list={["site-header", { home }]}>
+<header class="site-header">
   <div class="wrap bar">
     <a class="name" href={home ? '#main' : url('/')}>{profile.name}</a>
     <nav id="site-nav" aria-label="Main">
       <ul>{nav.map(({ label, id }) => <li><a href={link(id)} data-section={id}>{label}</a></li>)}</ul>
     </nav>
     <div class="tools">
-      {home && (
-        <button class="pause" type="button" aria-label="Pause motion" aria-pressed="false">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path class="bars" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" /><path class="play" d="M8 5l11 7-11 7z" /></svg>
-        </button>
-      )}
       <button class="theme" type="button" aria-label="Dark theme" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor" /></svg>
       </button>
@@ -52,14 +47,6 @@ const link = (id: string) => (home ? `#${id}` : url(`/#${id}`));
   });
   document.addEventListener('click', (event) => { if (!(event.target as Element).closest('.site-header')) setMenu(false); });
 
-  // Clear over the first screen, solid once content passes underneath.
-  const header = document.querySelector<HTMLElement>('.site-header.home');
-  if (header) {
-    const settle = () => header.classList.toggle('clear', scrollY < 30);
-    addEventListener('scroll', settle, { passive: true });
-    settle();
-  }
-
   // Mark the section being read.
   const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-section]')];
   const observer = new IntersectionObserver((entries) => {
@@ -73,28 +60,24 @@ const link = (id: string) => (home ? `#${id}` : url(`/#${id}`));
 </script>
 
 <style>
-  .site-header { --focus: var(--thread); position: sticky; z-index: 50; top: 0; background: var(--wine-deep); color: var(--on-wine); transition: background-color 0.3s; view-transition-name: header; }
-  .home { margin-bottom: -4.5rem; }
-  .home.clear:not(:has(nav.open)) { background: transparent; }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.5rem; }
-  .name { font-family: var(--display); font-size: 1.4rem; line-height: 1; text-decoration: none; white-space: nowrap; padding-block: 0.75rem; }
+  .site-header { position: sticky; z-index: 50; top: 0; background: var(--ground); view-transition-name: header; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; width: auto; min-height: 4rem; margin-inline: var(--gutter); }
+  .name { padding-block: 0.75rem; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; text-decoration: none; white-space: nowrap; }
   nav { margin-left: auto; }
   ul { display: flex; gap: clamp(0.9rem, 2vw, 1.9rem); }
-  nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.98rem; font-weight: 500; text-decoration: none; background: linear-gradient(90deg, var(--thread) 62%, transparent 0) 0 calc(100% - 0.45rem) / 0.55rem 2px repeat-x; background-size: 0.55rem 0; }
-  nav a:hover, nav a[aria-current] { background-size: 0.55rem 2px; }
+  nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
+  nav a:hover, nav a[aria-current] { text-decoration-color: currentColor; }
   .tools { display: flex; align-items: center; gap: 0.5rem; }
   .tools button { min-width: 2.75rem; min-height: 2.75rem; border: 0; background: none; }
-  .theme, .pause { display: grid; place-items: center; padding: 0; }
-  :global(html:not(.motion)) .pause { display: none; }
-  .pause:not([aria-pressed='true']) .play, .pause[aria-pressed='true'] .bars { display: none; }
-  .menu { display: none; font-weight: 600; }
+  .theme { display: grid; place-items: center; padding: 0; }
+  .menu { display: none; font-weight: 700; }
   @media (max-width: 860px) {
     .menu { display: block; min-width: 4rem !important; text-align: right; }
     .bar { gap: 0.5rem; }
     .tools { gap: 0; }
-    nav { position: absolute; inset: 100% 0 auto; display: none; margin: 0; padding: 0.5rem var(--gutter) 1.5rem; background: var(--wine-deep); box-shadow: 0 24px 30px -18px rgb(43 23 32 / 0.35); }
+    nav { position: absolute; inset: 100% 0 auto; display: none; margin: 0; padding: 0.5rem var(--gutter) 1.5rem; border-bottom: 3px solid var(--line); background: var(--ground); }
     nav.open { display: block; }
     ul { display: grid; gap: 0; }
-    nav a { min-height: 3.25rem; font-family: var(--display); font-size: 1.5rem; }
+    nav a { min-height: 3.25rem; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; }
   }
 </style>
