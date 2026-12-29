@@ -11,9 +11,8 @@ export const profile = {
   },
   description:
     'Portfolio of Meco E. Buendia, a Cum Laude BS Information Technology graduate working in UI/UX design and IT network support, with experience in financial advisory and English teaching.',
-  // Already public on the previous version of this site. Change or empty it here;
-  // the contact section falls back to GitHub when it is blank.
-  email: '',
+  // From Meco's CV. The contact section falls back to GitHub when it is blank.
+  email: 'mecobuendia1@gmail.com',
   github: 'https://github.com/Sachibara0516',
   about: [
     'Most of my work sits between a system and the person trying to use it. When I design an interface, I decide what someone needs to see, and in what order. As an IT support intern at Concentrix, I was on the other side of the same problem: tracing why a machine or a connection had failed.',
