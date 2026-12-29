@@ -2,6 +2,7 @@ export const experience = [
   {
     role: 'Licensed Financial Advisor',
     company: 'Pru Life UK',
+    place: 'Remote, Philippines',
     type: 'Finance',
     period: 'March 2026 – Present',
     points: ['Conduct client needs assessments and recommend appropriate financial solutions.', 'Maintain client relationships.', 'Manage documentation, reports and client records.'],
@@ -9,20 +10,45 @@ export const experience = [
   {
     role: 'ESL Teacher',
     company: '51Talk',
+    place: 'Philippines',
     type: 'Teaching',
     period: 'September 2026 – November 2026',
-    points: ['Conducted interactive English lessons, adapted to different proficiency levels and cultural backgrounds.', 'Developed students’ pronunciation, grammar, vocabulary, reading and conversational skills.', 'Used visual aids and engaging activities to encourage participation.'],
+    points: [
+      'Conducted interactive English lessons for children of various ages, nationalities and proficiency levels.',
+      'Adapted teaching methods to different cultural backgrounds and individual learning needs.',
+      'Developed students’ pronunciation, grammar, vocabulary, reading and conversational skills.',
+      'Used engaging activities, visual aids and positive reinforcement to encourage participation and confidence.',
+    ],
   },
   {
     role: 'IT Network Support Intern',
     company: 'Concentrix',
+    place: 'Laguna, Philippines',
     type: 'Internship',
     period: 'February 2026 – May 2026',
-    points: ['Diagnosed and resolved hardware, software and network issues, and documented incidents and resolutions.', 'Maintained computer systems and peripherals through preventive maintenance and system checks.', 'Supported network connectivity and worked with IT personnel on daily operations.'],
+    points: [
+      'Diagnosed and resolved hardware, software and network issues for end users, and documented every incident and resolution.',
+      'Maintained computer systems, peripherals and network connectivity through preventive maintenance and system checks.',
+      'Worked with IT personnel to keep daily business operations running.',
+    ],
+  },
+  {
+    role: 'ESL Teacher',
+    company: 'Sangson International',
+    place: 'Remote, Singapore',
+    type: 'Teaching',
+    period: 'August 2024 – April 2025',
+    points: [
+      'Delivered English lessons to Chinese children of different ages and proficiency levels.',
+      'Taught phonics, pronunciation, vocabulary, grammar and basic conversational English.',
+      'Used age-appropriate activities and interactive techniques to keep students engaged.',
+      'Gave constructive feedback and personal guidance to improve students’ English communication.',
+    ],
   },
   {
     role: 'Cashier Teller',
     company: 'Off-Cockpit Betting Station',
+    place: 'Quezon, Philippines',
     type: 'Customer service',
     period: 'January 2022 – May 2022',
     points: ['Processed customer transactions and maintained accurate records.', 'Followed operational procedures and served customers in a fast-paced environment.'],
@@ -30,6 +56,7 @@ export const experience = [
   {
     role: 'Inspector / Operator',
     company: 'Canon Business Machine Philippines',
+    place: 'Batangas, Philippines',
     type: 'Quality control',
     period: 'June 2021 – January 2022',
     points: ['Conducted quality inspections, identified defects and ensured compliance with manufacturing standards.', 'Maintained inspection records and collaborated with production teams.'],

@@ -5,10 +5,10 @@ import { experience } from '../data/experience';
 <section class="section line" id="experience" aria-labelledby="expTitle"><div class="wrap">
   <SectionHead id="expTitle" eyebrow="05 — Professional journey" first="Where I’ve" second="" accent="worked." text="Finance, teaching, IT support and hands-on operations, newest first." />
   <ol class="timeline">
-    {experience.map(({ role, company, type, period, points }, index) => (
+    {experience.map(({ role, company, place, type, period, points }, index) => (
       <li class:list={['tl-item reveal', { 'is-current': index === 0 }]}>
         <div class="tl-meta"><span class:list={['pill tl-type', { 'pill-live': index === 0 }]}>{type}</span><span class="mono tl-when">{period}</span></div>
-        <div class="tl-body"><span class="tl-glow" aria-hidden="true"></span><h3>{role}</h3><p class="tl-org">{company}</p><ul>{points.map((point) => <li>{point}</li>)}</ul></div>
+        <div class="tl-body"><span class="tl-glow" aria-hidden="true"></span><h3>{role}</h3><p class="tl-org">{company} <span class="tl-place">· {place}</span></p><ul>{points.map((point) => <li>{point}</li>)}</ul></div>
       </li>
     ))}
   </ol>

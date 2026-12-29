@@ -92,7 +92,7 @@ test('case studies open over the page, step through all five and return focus', 
   const seen = new Set<string>();
   for (let step = 0; step < slugs.length; step += 1) {
     seen.add((await dialog.locator('#caseTitle').textContent())!);
-    await expect(dialog.locator('.case-sec')).toHaveCount(6);
+    await expect(dialog.locator('.case-sec')).toHaveCount(7);
     await dialog.locator('#caseNext').click();
   }
   expect(seen.size).toBe(slugs.length);
@@ -222,5 +222,19 @@ test('private details stay out of every page', async ({ page }) => {
     await page.goto(`./${path}`);
     // Philippine mobile numbers, with or without the country code.
     expect((await page.content()).replace(/[\s-]/g, '')).not.toMatch(/(?<!\d)(?:\+63|0)9\d{9}(?!\d)/);
+  }
+});
+
+test('the footer name fills the width and is never clipped', async ({ page }) => {
+  for (const width of [320, 390, 768, 1024, 1440, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('./');
+    const { mark, path, wrap } = await page.locator('.wordmark2').evaluate((svg) => {
+      const box = (node: Element) => { const { left, right, top, bottom } = node.getBoundingClientRect(); return { left, right, top, bottom }; };
+      return { mark: box(svg), path: box(svg.querySelector('path')!), wrap: box(svg.parentElement!) };
+    });
+    for (const side of ['left', 'right', 'top', 'bottom'] as const) expect(Math.abs(mark[side] - path[side]), `${side} at ${width}px`).toBeLessThan(1.5);
+    expect(Math.abs(wrap.left - path.left)).toBeLessThan(1.5);
+    expect(Math.abs(wrap.right - path.right)).toBeLessThan(1.5);
   }
 });

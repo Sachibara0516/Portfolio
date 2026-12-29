@@ -13,6 +13,9 @@ export interface Project {
   field: Field;
   /** Short status labels. */
   labels: string[];
+  /** Meco's part and the dates, as written in the CV. */
+  role: string;
+  period?: string;
   summary: string;
   purpose: string;
   solution: string;
@@ -40,6 +43,8 @@ export const projects: Project[] = [
     category: 'Cybersecurity and network technology',
     field: 'it',
     labels: ['Desktop app', 'Web demo'],
+    role: 'I designed the firewall dashboard: how it presents network traffic, security events, rules and filtering controls.',
+    period: 'September 2025 – November 2025',
     summary: 'A Python-based next generation firewall, with a dashboard that puts traffic, security events and rules in one readable view.',
     purpose: 'Firewall software is dense by nature. Traffic, alerts and rules compete for attention, and the event that matters can be hard to pick out.',
     solution: 'The dashboard answers questions in order: is the network healthy, what has changed, and what needs action. Detail stays one step away until someone asks for it.',
@@ -65,6 +70,8 @@ export const projects: Project[] = [
     category: 'Education technology and learning management',
     field: 'education',
     labels: ['Web prototype'],
+    role: 'I designed the responsive workspace for tasks, calendars, group collaboration, notifications and study planning.',
+    period: 'September 2025 – October 2025',
     summary: 'An academic workspace that brings tasks, calendars, group work and progress together for students and professors.',
     purpose: 'Coursework tends to be scattered: deadlines in one place, group files in another, announcements somewhere else. Students spend time looking for work before they can start it.',
     solution: 'StudySync opens on a single dashboard with today’s tasks, the calendar, recent scores and class announcements. Subjects, progress and groups each have their own page behind it.',
@@ -90,6 +97,7 @@ export const projects: Project[] = [
     category: 'Healthcare UI/UX',
     field: 'health',
     labels: ['Design concept'],
+    role: 'I designed the appointment website, its choices and the guided booking flow.',
     summary: 'An accessible appointment booking concept with clear choices, visible costs and one decision at a time.',
     purpose: 'Booking care can be stressful before a page even loads. Jargon, hidden costs and long forms make it harder, most of all for people who are unwell or use assistive technology.',
     solution: 'Three short steps: choose the kind of help, pick a time, review everything. The cost appears before confirmation, and nothing is booked until the last step.',
@@ -115,6 +123,7 @@ export const projects: Project[] = [
     category: 'Financial technology UI/UX',
     field: 'health',
     labels: ['Design concept'],
+    role: 'I designed the dashboard and how it explains goals, progress and planning.',
     summary: 'A financial wellness dashboard concept that makes goals, progress and a monthly plan easier to understand.',
     purpose: 'Financial screens often assume the vocabulary they should be explaining. People leave without knowing what they have, what is planned, or what they could change.',
     solution: 'FinWell puts the answer first, in everyday words: what is available, how the month is divided, and how far along the goal is. Sliders let people test a change and see its effect.',
@@ -140,6 +149,7 @@ export const projects: Project[] = [
     category: 'IT service management UI/UX',
     field: 'it',
     labels: ['Design concept'],
+    role: 'I designed the workspace that organizes ticket intake, status, ownership and resolution.',
     summary: 'A service desk workspace concept that keeps ticket intake, status and ownership visible from report to resolution.',
     purpose: 'Support work breaks down when details are missing, nobody is sure who owns a ticket, or its status lives in someone’s memory.',
     solution: 'Resolve puts every ticket on one board with its device, priority and owner. Intake asks only for details that help someone diagnose the problem.',

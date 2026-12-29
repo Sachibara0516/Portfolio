@@ -70,8 +70,8 @@ Phone number, home address, reference contacts, the NC II certificate number and
 ## Still to confirm
 
 - A public way to contact Meco. The email address was removed on request, so the contact section links to GitHub only.
-- Canon Business Machine Philippines start date: June 2021 is shown; the previous site said July 2021.
-- Meco's role and any collaborators on PyreWall and StudySync, so the case studies can credit them.
+- The TESOL certificate's issuer, date and image. The CV lists only its name.
+- Any collaborators on PyreWall and StudySync, so the case studies can credit them.
 - A LinkedIn address and a downloadable CV, if either should be linked.
 
 ## The design

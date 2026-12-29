@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
 import { nav } from '../data/nav';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
@@ -11,7 +12,7 @@ const to = (id: string) => (home ? `#${id}` : url(`/#${id}`));
 ---
 <footer class="line">
   <div class="wrap">
-    <div class="wordmark2" aria-hidden="true">{profile.shortName.toUpperCase()}</div>
+    <Wordmark />
     <div class="footer">
       <span>© {new Date().getFullYear()} {profile.name}. Portrait by San Pablo Galleria. Project screens show sample data.</span>
       <nav class="footer-links" aria-label="Footer">

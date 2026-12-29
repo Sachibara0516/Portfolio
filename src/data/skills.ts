@@ -24,6 +24,12 @@ export const skills = [
     items: ['Figma', 'Canva', 'CapCut', 'OpenShot'],
     related: [{ label: 'CarePath', href: '/projects/carepath/' }, { label: 'FinWell', href: '/projects/finwell/' }, { label: 'Canva certificates', href: '#credentials' }],
   },
+  {
+    group: 'English teaching',
+    text: 'Lessons for young learners from different cultures, adjusted to the age and level of the child in front of me.',
+    items: ['ESL instruction for young learners', 'Multicultural teaching', 'Phonics and pronunciation', 'Grammar and vocabulary development', 'Conversational English', 'Student engagement and motivation', 'Interactive lesson delivery', 'Classroom management', 'Differentiated instruction', 'Student assessment and feedback'],
+    related: [{ label: '51Talk', href: '#experience' }, { label: 'Sangson International', href: '#experience' }, { label: 'TESOL certificate', href: '#credentials' }],
+  },
 ];
 
 /** Icons in public/stack.svg. `dark` and `light` are the logo colour on each theme. */

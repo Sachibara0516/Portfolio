@@ -1730,19 +1730,6 @@ body.menu-open {
 footer {
   padding: 40px 0 calc(110px + env(safe-area-inset-bottom));
 }
-.wordmark2 {
-  display: block;
-  margin: 0 0 28px;
-  padding: 0.04em 0.02em;
-  text-align: center;
-  font: 700 clamp(44px, 15vw, 222px)/0.9 var(--display);
-  letter-spacing: 0;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--line2);
-  user-select: none;
-  overflow: hidden;
-}
 .footer {
   display: flex;
   justify-content: space-between;
@@ -4736,13 +4723,6 @@ html[data-theme='light'] .cert-track > .cert {
 }
 
 /* footer name: present, but quiet */
-.wordmark2 {
-  color: transparent;
-  -webkit-text-stroke: 0;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 16%, transparent), color-mix(in srgb, var(--ink) 4%, transparent));
-  -webkit-background-clip: text;
-  background-clip: text;
-}
 
 /* keep the hero at its original footprint on tablets and phones */
 @media (max-width: 1040px) {
@@ -4931,9 +4911,6 @@ main:focus {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.wordmark2 {
-  font-size: clamp(34px, 11.6vw, 176px);
-}
 .footer-links a {
   display: inline-flex;
   align-items: center;
@@ -5010,4 +4987,31 @@ html[data-theme='light'] .sticker-teal {
 }
 .pmeta .pcat {
   flex: 1 1 70%;
+}
+.wordmark2 {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 28px;
+  overflow: visible;
+}
+.wm-top {
+  stop-color: var(--ink);
+  stop-opacity: 0.26;
+}
+.wm-end {
+  stop-color: var(--ink);
+  stop-opacity: 0.13;
+}
+.edu-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tl-place {
+  color: var(--muted);
+  font-weight: 400;
+}
+@media (max-width: 700px) {
+  .edu-row {
+    grid-template-columns: 1fr;
+  }
 }
