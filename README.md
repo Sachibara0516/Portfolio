@@ -45,7 +45,7 @@ The site is static. It has no backend, database, analytics or environment variab
 ## Change the content
 
 - **Text, dates, skills, certificates:** edit the matching file in `src/data/`.
-- **Email address:** `email` in `src/data/profile.ts`. Leave it blank to remove the address; the contact section then points to GitHub only.
+- **Email address:** `email` in `src/data/profile.ts`. It is blank, so the contact section points to GitHub only. Fill it in to show the email and copy buttons.
 - **A project:** edit `src/data/projects.ts`. If its prototype changes, run `npm run build && npm run capture`.
 - **Portrait:** replace `src/assets/portrait.jpg` and update the photo credit in `src/components/Footer.astro`.
 - **Guide answers:** `src/data/answers.ts`. The guide matches keywords in the browser. It is not an AI and sends nothing.
@@ -69,7 +69,7 @@ Phone number, home address, reference contacts, the NC II certificate number and
 
 ## Still to confirm
 
-- The email address is meant for public display.
+- A public way to contact Meco. The email address was removed on request, so the contact section links to GitHub only.
 - Canon Business Machine Philippines start date: June 2021 is shown; the previous site said July 2021.
 - Meco's role and any collaborators on PyreWall and StudySync, so the case studies can credit them.
 - A LinkedIn address and a downloadable CV, if either should be linked.

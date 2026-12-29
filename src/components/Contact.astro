@@ -11,10 +11,11 @@ const mail = `mailto:${profile.email}?subject=${encodeURIComponent('Message from
     <h2 id="contactTitle">Let’s make it<br /><span class="serif">make sense.</span></h2>
     <div class="contact-grid">
       <div>
-        <p>IT support, an interface to design, a question about financial planning or English lessons: send a note and tell me what you’re trying to do.</p>
+        <p>{profile.email ? 'IT support, an interface to design, a question about financial planning or English lessons: send a note and tell me what you’re trying to do.' : 'You can find me and my projects on GitHub, or ask the guide about my work, skills and experience.'}</p>
         <div class="contact-actions">
           {profile.email && <a class="btn primary magnetic" data-cursor="write" href={mail}><Roll text="Write me an email" /><span class="arrow" aria-hidden="true">↗</span></a>}
-          <button class="btn secondary" type="button" data-assistant-open aria-haspopup="dialog">Ask about my work first</button>
+          {!profile.email && <a class="btn primary magnetic" href={profile.github} target="_blank" rel="noopener noreferrer"><Roll text="Find me on GitHub" /><span class="arrow" aria-hidden="true">↗</span></a>}
+          <button class="btn secondary" type="button" data-assistant-open aria-haspopup="dialog">{profile.email ? 'Ask about my work first' : 'Ask about my work'}</button>
         </div>
       </div>
       <ul class="contact-list">

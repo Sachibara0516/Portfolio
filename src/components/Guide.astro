@@ -7,7 +7,7 @@ const links = (items: { label: string; href: string }[]) => items.map(({ label, 
 const data = {
   greeting: 'Hi. Pick a question or type a few words about my projects, skills or experience.',
   answers: answers.map((answer) => ({ ...answer, links: links(answer.links) })),
-  fallback: { text: 'This site doesn’t cover that. The contact section is the best place to ask me directly.', links: links([{ label: 'Go to contact', href: '/#contact' }]) },
+  fallback: { text: `This site doesn’t cover that. ${profile.email ? 'The contact section is the best place to ask me directly.' : 'Try another question, or see the contact section.'}`, links: links([{ label: 'Go to contact', href: '/#contact' }]) },
 };
 ---
 <dialog id="assistant" data-lenis-prevent class="portfolio-dialog assistant-dialog" aria-labelledby="assistantTitle">

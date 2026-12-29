@@ -136,7 +136,7 @@ test('the whole page runs under the production security headers, animation inclu
 
 test('the guide answers every suggested question and admits what it does not cover', async ({ page }) => {
   await page.goto('./');
-  await page.locator('#contact').getByRole('button', { name: 'Ask about my work first' }).click();
+  await page.locator('#contact').getByRole('button', { name: 'Ask about my work' }).click();
   const dialog = page.locator('#assistant');
   await expect(dialog).toContainText('not an AI');
   const log = page.locator('#chatLog');
@@ -150,14 +150,13 @@ test('the guide answers every suggested question and admits what it does not cov
   await expect(page).toHaveURL(/\/projects\/resolve\/$/);
 });
 
-test('the email link and copy button carry the right address', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('contact points to GitHub while no email is published', async ({ page }) => {
   await page.goto('./');
-  const address = (await page.locator('#copyEmail').getAttribute('data-email'))!;
-  await expect(page.getByRole('link', { name: 'Write me an email' })).toHaveAttribute('href', new RegExp(`^mailto:${address}\\?subject=`));
-  await page.locator('#copyEmail').click();
-  await expect(page.locator('#copyState')).toContainText(/copied/i);
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
+  await expect(page.locator('#contact').getByRole('link', { name: 'Find me on GitHub' })).toHaveAttribute('href', 'https://github.com/Sachibara0516');
+  for (const path of [...pages, 'missing-page/']) {
+    await page.goto(`./${path}`);
+    expect(await page.content()).not.toMatch(/mailto:|[\w.+-]+@[\w-]+\.(com|net|org|ph)/i);
+  }
 });
 
 test('certificates open in a dialog, close with Escape and return focus', async ({ page }) => {
@@ -214,7 +213,7 @@ test('content is complete without JavaScript', async ({ browser, baseURL }) => {
   await page.getByRole('link', { name: 'Explore demo: PyreWall' }).click();
   await expect(page).toHaveURL(/\/demos\/pyrewall\/$/);
   await page.goBack();
-  await expect(page.locator('#contact').getByRole('link', { name: 'GitHub' })).toBeVisible();
+  await expect(page.locator('#contact').getByRole('link', { name: 'Find me on GitHub' })).toBeVisible();
   await context.close();
 });
 
