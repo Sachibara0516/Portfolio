@@ -95,9 +95,9 @@ const { email, github } = profile;
 </script>
 
 <style>
-  section { --focus: var(--thread); background: var(--wine); color: var(--on-wine); }
+  section { --focus: var(--thread); position: relative; z-index: 2; padding-top: clamp(13rem, 32vh, 24rem); color: var(--on-wine); }
   .layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3.5rem clamp(2.5rem, 7vw, 7rem); }
-  h2 { max-width: 15ch; }
+  h2 { max-width: 14ch; font-size: var(--step-4); line-height: 1.05; }
   .topics { display: grid; gap: 1.75rem; margin-top: 2.75rem; }
   .topics h3 { font-size: 1.45rem; }
   .topics a { text-decoration-color: var(--thread); }
@@ -107,7 +107,7 @@ const { email, github } = profile;
   .how { color: var(--on-wine-soft); }
   .field { display: grid; gap: 0.4rem; }
   label { font-weight: 600; }
-  input, select, textarea { width: 100%; min-height: 3.1rem; padding: 0.7rem 0.9rem; border: 1px solid #a9818b; border-radius: 3px; background: var(--wine-deep); color: var(--on-wine); }
+  input, select, textarea { width: 100%; min-height: 3.1rem; padding: 0.7rem 0.9rem; border: 1px solid #b08a94; border-radius: 3px; background: rgb(38 7 20 / 0.72); color: var(--on-wine); }
   select option { background: var(--wine-deep); }
   textarea { resize: vertical; }
   [aria-invalid='true'] { border: 2px solid #ffb4a8; }

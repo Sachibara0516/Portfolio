@@ -71,8 +71,8 @@ const threads = disciplines.flatMap((a, i) => disciplines.slice(i + 1).map((b, j
 
 <style>
   section { background: var(--ground-tint); }
-  .story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
-  .story h2 { max-width: 17ch; }
+  .story { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 2rem clamp(2rem, 6vw, 6rem); }
+  .story h2 { max-width: 15ch; font-size: var(--step-4); line-height: 1.05; }
   .prose { display: grid; gap: 1.2rem; font-size: var(--step-1); line-height: 1.6; }
   .map { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(4rem, 7vw, 6rem); }
   .canvas { position: relative; container-type: inline-size; }

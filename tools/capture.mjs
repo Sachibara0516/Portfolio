@@ -44,8 +44,9 @@ await Promise.all(Object.entries(details).map(async ([slug, detail]) => {
 const social = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light', reducedMotion: 'reduce' });
 await social.goto('http://localhost:4331/', { waitUntil: 'networkidle' });
 await social.addStyleTag({ content: `.site-header,.hero .actions,.skip{display:none!important}
-  .hero .inner{min-height:630px!important;padding-block:0!important}.hero .copy{padding:0!important}
-  .hero figure{width:400px!important;margin-top:-30px!important}` });
+  .hero{height:630px!important;min-height:0!important}.hero .big{top:90px!important}.hero picture{height:560px!important}` });
+await social.evaluate(() => { document.querySelector('.hero .copy').style.visibility = 'hidden'; window.dispatchEvent(new Event('scroll')); });
+await social.waitForTimeout(2500);
 await social.screenshot({ path: publicFile('og.png') });
 
 const icon = await browser.newPage({ viewport: { width: 180, height: 180 } });

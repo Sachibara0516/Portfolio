@@ -18,17 +18,19 @@ import { url } from '../lib/url';
         {profile.email && <li><a href={`mailto:${profile.email}`}>Email</a></li>}
       </ul>
     </nav>
+    <p class="mark" aria-hidden="true">{profile.shortName}</p>
     <p class="legal">© {new Date().getFullYear()} {profile.name}. Portrait by San Pablo Galleria. Project screens show sample data.</p>
   </div>
 </footer>
 <style>
-  footer { --focus: var(--thread); padding-block: 4rem 2.5rem; background: var(--wine-deep); color: var(--on-wine); }
+  footer { --focus: var(--thread); position: relative; z-index: 2; padding-block: 4rem 2.5rem; background: var(--wine-deep); color: var(--on-wine); }
   .grid { display: grid; grid-template-columns: 1fr auto; gap: 3rem; }
   .name { font-family: var(--display); font-size: var(--step-2); }
   .who p:last-child { max-width: 24rem; margin-top: 0.5rem; color: var(--on-wine-soft); }
   nav { display: flex; flex-wrap: wrap; gap: 1rem clamp(2.5rem, 6vw, 5rem); }
   a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
   a:hover { text-decoration: underline; }
+  .mark { grid-column: 1 / -1; margin-block: 1rem -0.5rem; font-family: var(--display); font-size: min(15vw, 15.4rem); line-height: 0.95; letter-spacing: -0.035em; white-space: nowrap; color: var(--thread); }
   .legal { grid-column: 1 / -1; color: var(--on-wine-soft); font-size: var(--step--1); }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
 </style>

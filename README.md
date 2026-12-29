@@ -32,7 +32,8 @@ The tests need Playwright's Chromium once: `npx playwright install chromium`.
 src/data/         All content: profile, skills, experience, credentials, projects, contact topics
 src/components/   One component per home page section
 src/pages/        Home, project case studies, 404, sitemap and robots
-src/lib/          Embroidery generator (SVG stitches drawn at build time) and base-path helper
+src/scripts/      Home page scenes: satin shader, pearl strand, project gallery and the loop that runs them
+src/lib/          Flower generator (SVG stitches drawn at build time) and base-path helper
 src/styles/       Design tokens for the light and dark themes, base styles
 public/demos/     Five standalone interactive prototypes (plain HTML, CSS and JavaScript)
 tests/            Playwright and axe tests
@@ -46,7 +47,7 @@ The site is static. It has no backend, database, analytics or environment variab
 - **Text, dates, skills, certificates:** edit the matching file in `src/data/`.
 - **Email address:** `email` in `src/data/profile.ts`. Leave it blank to remove the address and the contact form; the section then points to GitHub only.
 - **A project:** edit `src/data/projects.ts`. If its prototype changes, run `npm run build && npm run capture`.
-- **Portrait:** replace `src/assets/portrait.jpg` (4:5 works best) and update the photo credit in `src/components/Footer.astro`.
+- **Portrait:** replace `src/assets/portrait-cutout.webp` (background removed, 1200 × 1440) and update the photo credit in `src/components/Footer.astro`.
 
 The contact form does not send anything itself. It checks the fields and opens a prepared message in the visitor's email app.
 
@@ -72,3 +73,10 @@ Phone number, home address, reference contacts, the NC II certificate number and
 - Canon Business Machine Philippines start date: June 2021 is shown; the previous site said July 2021.
 - Meco's role and any collaborators on PyreWall and StudySync, so the case studies can credit them.
 - A LinkedIn address and a downloadable CV, if either should be linked.
+
+## Motion and 3D
+
+- `src/scripts/live.ts` maps scroll position to scenes. The pearl arrangements are in `src/scripts/shapes.ts`; the words beside them are in `src/data/acts.ts`.
+- Three.js loads after the page has painted, and only on the home page.
+- Visitors who ask for reduced motion get still pearls and a plain project list. Browsers without WebGL get the same page on a plain wine background.
+- The header has a pause button. Slow devices draw fewer pixels, then only draw while someone is scrolling or pointing.

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import Stage from '../components/Stage.astro';
 import Work from '../components/Work.astro';
 import About from '../components/About.astro';
 import Skills from '../components/Skills.astro';
@@ -21,11 +22,18 @@ const jsonLd = {
 };
 ---
 <Base title="Meco E. Buendia | IT support and UI/UX design" description={profile.description} path="/" jsonLd={jsonLd}>
+  <Stage />
   <Hero />
   <Work />
-  <About />
-  <Skills />
-  <Experience />
-  <Credentials />
+  <div class="day">
+    <About />
+    <Skills />
+    <Experience />
+    <Credentials />
+  </div>
   <Contact />
 </Base>
+<style>
+  /* The light half of the page slides over the pearls. */
+  .day { position: relative; z-index: 3; background: var(--ground); }
+</style>

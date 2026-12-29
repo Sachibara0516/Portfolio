@@ -1,69 +1,99 @@
 ---
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import { projects, shot, type ProjectSlug } from '../data/projects';
 import { url } from '../lib/url';
-// Interfaces designed around a narrow flow are shown on a phone.
+// Interfaces designed around a narrow flow are shown on a phone in the plain list.
 const phone: ProjectSlug[] = ['carepath', 'finwell'];
+const items = await Promise.all(projects.map(async (project) => ({
+  ...project,
+  isPhone: phone.includes(project.slug),
+  main: (await getImage({ src: shot(project.slug, 'main'), width: 1600, format: 'webp', quality: 78 })).src,
+  mobile: (await getImage({ src: shot(project.slug, 'mobile'), width: 560, format: 'webp', quality: 78 })).src,
+})));
 ---
-<section class="section" id="work" aria-labelledby="work-title">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="work-title">Five projects, each about making something complicated usable</h2>
-      <p>Every one has a working demo you can click through in the browser.</p>
-    </div>
-    <ul class="grid">
-      {projects.map((project) => {
-        const isPhone = phone.includes(project.slug);
-        return (
-          <li class:list={['card', project.slug, { phone: isPhone }]} style={`--g:${project.colors.ground};--i:${project.colors.ink};--s:${project.colors.soft}`}>
+<section id="work" aria-labelledby="work-title">
+  <div class="wrap head">
+    <h2 id="work-title">Five projects, each about making something complicated usable</h2>
+    <p>Every one has a working demo you can click through in the browser.</p>
+  </div>
+  <div class="gallery" data-gallery>
+    <div class="view">
+      <canvas aria-hidden="true"></canvas>
+      <ul class="list wrap">
+        {items.map(({ slug, name, category, summary, colors, alt, isPhone, main, mobile }) => (
+          <li class:list={['card', { phone: isPhone }]} data-project={slug} data-main={main} data-mobile={mobile} style={`--g:${colors.ground};--i:${colors.ink};--s:${colors.soft}`}>
             <div class="text">
-              <p class="category">{project.category}</p>
-              <h3><a href={url(`/projects/${project.slug}/`)}>{project.name}</a></h3>
-              <p class="summary">{project.summary}</p>
-              <a class="text-link demo" href={url(`/demos/${project.slug}/`)}>Open the {project.name} demo</a>
+              <p class="category">{category}</p>
+              <h3><a href={url(`/projects/${slug}/`)}>{name}</a></h3>
+              <p class="summary">{summary}</p>
+              <a class="text-link demo" href={url(`/demos/${slug}/`)}>Open the {name} demo</a>
             </div>
-            <div class="screen" style={`view-transition-name:shot-${project.slug}`}>
-              <Picture src={shot(project.slug, isPhone ? 'mobile' : 'main')} formats={['webp']} widths={isPhone ? [300, 600] : [480, 800, 1200, 1600]} sizes={isPhone ? '280px' : '(max-width: 860px) 90vw, 60vw'} alt={project.alt.main} quality={70} />
+            <div class="screen" style={`view-transition-name:shot-${slug}`}>
+              <Picture src={shot(slug, isPhone ? 'mobile' : 'main')} formats={['webp']} widths={isPhone ? [300, 600] : [480, 800, 1200, 1600]} sizes={isPhone ? '280px' : '(max-width: 860px) 90vw, 60vw'} alt={alt.main} quality={70} />
             </div>
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+      <ul class="index wrap">{items.map(({ name }) => <li><button type="button" data-go>{name}</button></li>)}</ul>
+    </div>
   </div>
 </section>
 <style>
-  .head { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-  .head h2 { max-width: 20ch; }
-  .head p { color: var(--ink-soft); font-size: var(--step-1); }
-  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
-  .card { --focus: var(--i); position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2.25rem; overflow: hidden; border-radius: 4px; background: var(--g); color: var(--i); }
-  .text { padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 2.75rem) 0; }
-  .category { color: var(--s); font-size: var(--step--1); }
-  h3 { margin-top: 0.35rem; font-size: var(--step-3); }
+  section { --focus: var(--thread); position: relative; z-index: 2; color: var(--on-wine); }
+  .head { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: end; padding-block: clamp(5rem, 12vw, 10rem) clamp(2rem, 4vw, 3.5rem); }
+  .head h2 { max-width: 17ch; font-size: var(--step-4); line-height: 1.05; }
+  .head p { font-size: var(--step-1); }
+  canvas, .index { display: none; }
   h3 a { text-decoration: none; }
-  h3 a::after { position: absolute; inset: 0; content: ''; }
-  h3 a:focus-visible { outline: none; }
-  .card:has(h3 a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+  /* Plain list: no script, no WebGL, or reduced motion. */
+  :global(html:not(.motion)) .list { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); padding-bottom: var(--section); }
+  :global(html:not(.motion)) .card { --focus: var(--i); position: relative; display: flex; grid-column: span 7; flex-direction: column; justify-content: space-between; gap: 2.25rem; overflow: hidden; border-radius: 4px; background: var(--g); color: var(--i); }
+  :global(html:not(.motion)) .card.phone { grid-column: span 5; }
+  :global(html:not(.motion)) .card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); align-items: end; }
+  :global(html:not(.motion)) .text { align-self: center; padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 2.75rem) 0; }
+  :global(html:not(.motion)) .card:not(:first-child) .text { align-self: auto; }
+  :global(html:not(.motion)) .category { color: var(--s); font-size: var(--step--1); }
+  :global(html:not(.motion)) h3 { margin-top: 0.35rem; font-size: var(--step-3); }
+  :global(html:not(.motion)) h3 a::after { position: absolute; inset: 0; content: ''; }
+  :global(html:not(.motion)) h3 a:focus-visible { outline: none; }
+  :global(html:not(.motion)) .card:has(h3 a:focus-visible) { outline: 3px solid var(--thread); outline-offset: 4px; }
   .summary { max-width: 34rem; margin-top: 0.9rem; }
   .demo { position: relative; z-index: 1; margin-top: 0.75rem; }
   .screen { margin-left: clamp(1.5rem, 3vw, 2.75rem); overflow: hidden; border-radius: 6px 0 0 0; box-shadow: 0 0 50px rgb(20 8 14 / 0.22); }
-  .screen :global(img) { width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; object-position: 0 0; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .card:hover .screen :global(img) { transform: scale(1.025); }
+  .screen :global(img) { width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; object-position: 0 0; }
   .phone .screen { align-self: center; width: min(280px, 70%); margin: 0; border-radius: 22px 22px 0 0; }
   .phone .screen :global(img) { aspect-ratio: 10 / 13; }
 
-  .pyrewall { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 0; }
-  .pyrewall .text { padding-block: clamp(2rem, 4vw, 3.5rem); align-self: center; }
-  .pyrewall .screen { align-self: end; margin: clamp(2rem, 4vw, 3.5rem) 0 0; }
-  .studysync, .resolve { grid-column: span 7; }
-  .carepath, .finwell { grid-column: span 5; }
+  /* Pinned 3D gallery. */
+  :global(.motion) .gallery { height: 520svh; }
+  :global(.motion) .view { position: sticky; top: 0; height: 100svh; min-height: 540px; overflow: clip; }
+  :global(.motion) canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  :global(.motion) .screen { display: none; }
+  :global(.motion) .card { position: absolute; inset: 0; display: grid; align-items: center; padding-inline: max(var(--gutter), (100% - 1320px) / 2); opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+  :global(.motion) .card.on { opacity: 1; }
+  :global(.motion) .card.on a { pointer-events: auto; }
+  :global(.motion) .text { width: min(33%, 26rem); }
+  :global(.motion) h3 { margin-top: 0.5rem; font-size: clamp(3rem, 5.6vw, 5.6rem); line-height: 1; }
+  :global(.motion) .summary { font-size: var(--step-1); line-height: 1.5; }
+  /* The project name also covers its screen, so the picture is clickable. */
+  :global(.motion) h3 a::after { position: absolute; top: 14svh; right: 3vw; bottom: 16svh; left: 40vw; content: ''; }
+  :global(.motion) .index { position: absolute; right: 0; bottom: 1.75rem; left: 0; display: flex; gap: 0.25rem clamp(1rem, 2.4vw, 2.5rem); }
+  .index button { min-height: 2.75rem; padding: 0; border: 0; background: linear-gradient(90deg, var(--thread) 62%, transparent 0) 0 calc(100% - 0.4rem) / 0.55rem 0 repeat-x; font-weight: 500; }
+  .index button[aria-current], .index button:hover { background-size: 0.55rem 2px; }
 
   @media (max-width: 860px) {
-    .head { grid-template-columns: 1fr; }
-    .grid { grid-template-columns: minmax(0, 1fr); }
-    .grid .card { grid-column: auto; }
-    .pyrewall { display: flex; gap: 2rem; }
-    .pyrewall .text { align-self: auto; padding-bottom: 0; }
-    .pyrewall .screen { align-self: auto; margin: 0 0 0 1.5rem; }
+    .head { grid-template-columns: minmax(0, 1fr); }
+    :global(html:not(.motion)) .list { grid-template-columns: minmax(0, 1fr); }
+    :global(html:not(.motion)) .card, :global(html:not(.motion)) .card.phone, :global(html:not(.motion)) .card:first-child { display: flex; grid-column: auto; align-items: stretch; }
+    :global(html:not(.motion)) .card.phone .screen { align-self: center; }
+    :global(html:not(.motion)) .text { align-self: auto; }
+    :global(.motion) .card { align-items: end; padding-bottom: 5.5rem; }
+    :global(.motion) .text { width: auto; }
+    :global(.motion) .summary { margin-top: 0.6rem; font-size: 1.0625rem; }
+    :global(.motion) .demo { margin-top: 0.25rem; }
+    :global(.motion) h3 a::after { top: 10svh; right: 0; bottom: 48svh; left: 0; }
+    :global(.motion) .index { bottom: 1rem; justify-content: space-between; gap: 0.5rem; }
+    .index button { font-size: 0.85rem; }
   }
 </style>

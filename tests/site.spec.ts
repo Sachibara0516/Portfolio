@@ -4,7 +4,8 @@ import { demos, pages, slugs } from './pages';
 for (const path of [...pages, ...demos]) {
   test(`/${path} loads cleanly and never scrolls sideways`, async ({ page }) => {
     const problems: string[] = [];
-    page.on('console', (message) => { if (['error', 'warning'].includes(message.type())) problems.push(message.text()); });
+    // Software rendering in the test browser logs GPU timing notes that real devices don't.
+    page.on('console', (message) => { if (['error', 'warning'].includes(message.type()) && !/GPU stall|GL Driver/.test(message.text())) problems.push(message.text()); });
     page.on('pageerror', (error) => problems.push(error.message));
     page.on('response', (response) => { if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`); });
     for (const width of [320, 390, 768, 1024, 1440, 1920]) {

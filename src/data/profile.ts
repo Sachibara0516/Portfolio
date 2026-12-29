@@ -2,6 +2,8 @@ export const profile = {
   name: 'Meco E. Buendia',
   shortName: 'Meco Buendia',
   headline: 'Meco Buendia connects networks, interfaces and people.',
+  /** The headline after the name, which the hero sets on its own. */
+  promise: 'connects networks, interfaces and people.',
   titles: ['IT Network Support', 'UI/UX Designer', 'Licensed Financial Advisor', 'ESL Teacher'],
   intro:
     'I’m a Cum Laude BS Information Technology graduate working across IT support and UI/UX design. I’m also a licensed financial advisor and have taught English as a second language, so explaining complicated things plainly comes with the job.',

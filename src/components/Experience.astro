@@ -20,14 +20,14 @@ import { experience } from '../data/experience';
 </section>
 <style>
   section { background: var(--ground-tint); }
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); }
-  h2 { position: sticky; top: 7rem; align-self: start; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); }
+  h2 { font-size: var(--step-4);  position: sticky; top: 7rem; align-self: start; }
   ol { background: linear-gradient(var(--stitch) 60%, transparent 0) 7px 0.8rem / 2px 14px repeat-y; }
   ol > li { position: relative; padding: 0 0 3.25rem 2.75rem; }
   ol > li:last-child { padding-bottom: 0; background: linear-gradient(var(--ground-tint), var(--ground-tint)) 0 1.4rem / 16px 100% no-repeat; }
   ol > li::before { position: absolute; top: 0.4rem; left: 0; width: 16px; height: 16px; border: 2px solid var(--stitch); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 18%, #f3e4de 40%, #cfb2a9); content: ''; }
   .period { color: var(--ink-soft); font-size: var(--step--1); }
-  h3 { margin-top: 0.3rem; }
+  h3 { margin-top: 0.3rem; font-size: var(--step-3); }
   .company { margin-top: 0.2rem; color: var(--accent); font-weight: 600; }
   ul { display: grid; gap: 0.45rem; max-width: 40rem; margin-top: 1rem; padding-left: 1.1rem; list-style: disc; }
   ul li::marker { color: var(--stitch); }
